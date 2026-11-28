@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -363,10 +362,12 @@ document.body.appendChild(p);
 setTimeout(function(){p.remove()},12000);
 },900);
 
-/* ===== سیستم صوتی اصلاح‌شده حیوانات ===== */
+/* ===== سیستم صوتی حیوانات ===== */
+
 let currentAnimalVoice=null;
 
 function playSound(animal){
+
 if(!('speechSynthesis' in window)){
 alert('مرورگر شما از قابلیت گفتار پشتیبانی نمی‌کند.');
 return;
@@ -375,15 +376,20 @@ return;
 // متوقف کردن صدای قبلی
 window.speechSynthesis.cancel();
 
-// ساخت جمله مخصوص حیوان انتخاب‌شده
+// ساخت جمله مخصوص حیوان
 const utterance=new SpeechSynthesisUtterance(animal.text);
+
+// تنظیم زبان
 utterance.lang='en-US';
+
+// تنظیم صدای اختصاصی هر حیوان
 utterance.pitch=animal.pitch;
 utterance.rate=animal.rate;
 utterance.volume=1;
 
-// انتخاب صدای انگلیسی در صورت وجود
+// انتخاب صدای انگلیسی
 const voices=window.speechSynthesis.getVoices();
+
 const englishVoice=voices.find(function(voice){
 return voice.lang && voice.lang.toLowerCase().startsWith('en');
 });
@@ -393,33 +399,36 @@ utterance.voice=englishVoice;
 }
 
 currentAnimalVoice=utterance;
+
+// پخش جمله
 window.speechSynthesis.speak(utterance);
 }
 
 /* ===== حیوانات ===== */
+
 const ANIMALS=[
-{id:'rooster',text:'Najmeh joon, happy birthday!',pitch:1.4,rate:.85,
+{id:'rooster',text:'Najjmeh joon, happy birthday!',pitch:1.4,rate:.85,
 svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="205" rx="55" ry="45" fill="#c0392b"/><ellipse cx="100" cy="215" rx="38" ry="30" fill="#e74c3c"/><path d="M150 180 Q185 150 175 115 Q162 148 138 165 Z" fill="#1e8449"/><path d="M148 175 Q178 158 170 128 Q158 154 138 165 Z" fill="#27ae60"/><g class="clap-arm left"><ellipse cx="55" cy="175" rx="15" ry="26" fill="#a93226"/></g><g class="clap-arm right"><ellipse cx="145" cy="175" rx="15" ry="26" fill="#a93226"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="105" r="42" fill="#c0392b"/><path d="M82 68 Q86 44 94 64 Q100 36 108 64 Q116 46 120 70 Z" fill="#f1c40f"/><ellipse cx="86" cy="128" rx="9" ry="13" fill="#e74c3c"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><path d="M92 112 L108 112 L100 128 Z" fill="#f39c12"/></svg>`},
 
-{id:'hen',text:'Najmeh, happy birthday!',pitch:1.5,rate:1,
+{id:'hen',text:'Najjmeh, happy birthday!',pitch:1.5,rate:1,
 svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="56" ry="48" fill="#fff8e7"/><ellipse cx="100" cy="210" rx="38" ry="32" fill="#fff"/><path d="M150 180 Q182 150 170 118 Q160 148 138 165 Z" fill="#f2c94c"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="16" ry="28" fill="#f7f0dc"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="16" ry="28" fill="#f7f0dc"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="105" r="44" fill="#fff8e7"/><path d="M84 66 Q88 44 96 62 Q100 38 108 62 Q116 44 120 68 Z" fill="#e74c3c"/><ellipse cx="86" cy="130" rx="9" ry="13" fill="#e74c3c"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><path d="M92 112 L108 112 L100 128 Z" fill="#f39c12"/></svg>`},
 
-{id:'goat',text:'Baa baa, happy birthday Najmeh!',pitch:.6,rate:.85,
+{id:'goat',text:'Baa baa, happy birthday Najjmeh!',pitch:.6,rate:.85,
 svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="52" ry="46" fill="#ecf0f1"/><ellipse cx="100" cy="212" rx="34" ry="28" fill="#fff"/><path d="M55 230 Q55 245 70 245 M145 230 Q145 245 130 245" stroke="#bdc3c7" stroke-width="8" fill="none" stroke-linecap="round"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="15" ry="26" fill="#d5dbdb"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="15" ry="26" fill="#d5dbdb"/></g><circle cx="100" cy="105" r="42" fill="#f8f9f9"/><path d="M72 78 Q60 40 78 70 M128 78 Q140 40 122 70" stroke="#95a5a6" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="125" rx="26" ry="20" fill="#ecf0f1"/><circle cx="86" cy="100" r="6" fill="#2c2c2c"/><circle cx="114" cy="100" r="6" fill="#2c2c2c"/><path d="M96 122 Q100 130 104 122" stroke="#7f8c8d" stroke-width="3" fill="none"/><path d="M90 135 Q100 140 110 135" stroke="#7f8c8d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`},
 
-{id:'sheep',text:'Baa baa, congratulations Najmeh!',pitch:.7,rate:.9,
+{id:'sheep',text:'Baa baa, congratulations Najjmeh!',pitch:.7,rate:.9,
 svg:`<svg viewBox="0 0 200 260"><g fill="#f8f9f9"><circle cx="70" cy="180" r="26"/><circle cx="100" cy="170" r="28"/><circle cx="130" cy="180" r="26"/><circle cx="85" cy="210" r="28"/><circle cx="115" cy="210" r="28"/><circle cx="100" cy="230" r="24"/></g><g class="clap-arm left"><ellipse cx="52" cy="185" rx="14" ry="24" fill="#ecf0f1"/></g><g class="clap-arm right"><ellipse cx="148" cy="185" rx="14" ry="24" fill="#ecf0f1"/></g><circle cx="100" cy="110" r="36" fill="#2c3e50"/><circle cx="90" cy="106" r="6" fill="#fff"/><circle cx="110" cy="106" r="6" fill="#fff"/><circle cx="90" cy="106" r="3" fill="#000"/><circle cx="110" cy="106" r="3" fill="#000"/><ellipse cx="100" cy="122" rx="8" ry="5" fill="#fff"/></svg>`},
 
-{id:'bear',text:'Najmeh, congratulations to you!',pitch:.4,rate:.8,
+{id:'bear',text:'Najjmeh, congratulations to you!',pitch:.4,rate:.8,
 svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="58" ry="50" fill="#8b5a2b"/><ellipse cx="100" cy="215" rx="38" ry="32" fill="#d2a679"/><g class="clap-arm left"><ellipse cx="48" cy="175" rx="18" ry="28" fill="#8b5a2b"/></g><g class="clap-arm right"><ellipse cx="152" cy="175" rx="18" ry="28" fill="#8b5a2b"/></g><circle cx="100" cy="115" r="52" fill="#8b5a2b"/><circle cx="70" cy="72" r="20" fill="#8b5a2b"/><circle cx="130" cy="72" r="20" fill="#8b5a2b"/><ellipse cx="100" cy="130" rx="30" ry="24" fill="#d2a679"/><circle cx="86" cy="108" r="7" fill="#2c2c2c"/><circle cx="114" cy="108" r="7" fill="#2c2c2c"/><circle cx="88" cy="106" r="2.5" fill="#fff"/><circle cx="116" cy="106" r="2.5" fill="#fff"/><ellipse cx="100" cy="128" rx="9" ry="6" fill="#3b2410"/><path d="M92 140 Q100 148 108 140" stroke="#3b2410" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="76" cy="125" r="7" fill="#f49ac2" opacity=".5"/><circle cx="124" cy="125" r="7" fill="#f49ac2" opacity=".5"/></svg>`},
 
-{id:'cat',text:'Meow meow, happy birthday Najmeh!',pitch:1.6,rate:1,
+{id:'cat',text:'Meow meow, happy birthday Najjmeh!',pitch:1.6,rate:1,
 svg:`<svg viewBox="0 0 200 260"><path d="M60 210 Q20 190 25 150 Q28 130 45 135" stroke="#8b5a2b" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="205" rx="58" ry="42" fill="#c08a4a"/><ellipse cx="100" cy="215" rx="36" ry="26" fill="#f3dcc0"/><g class="clap-arm left"><ellipse cx="58" cy="180" rx="13" ry="22" fill="#c08a4a"/><circle cx="52" cy="160" r="10" fill="#f3dcc0"/></g><g class="clap-arm right"><ellipse cx="142" cy="180" rx="13" ry="22" fill="#c08a4a"/><circle cx="148" cy="160" r="10" fill="#f3dcc0"/></g><circle cx="100" cy="120" r="52" fill="#c08a4a"/><path d="M58 92 L48 52 L84 78 Z" fill="#c08a4a"/><path d="M58 88 L52 62 L77 80 Z" fill="#f0b0b0"/><path d="M142 92 L152 52 L116 78 Z" fill="#c08a4a"/><path d="M142 88 L148 62 L123 80 Z" fill="#f0b0b0"/><ellipse cx="100" cy="132" rx="34" ry="26" fill="#f3dcc0"/><path d="M78 118 Q86 108 94 118" stroke="#3b2410" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M106 118 Q114 108 122 118" stroke="#3b2410" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="76" cy="134" r="8" fill="#f49ac2" opacity=".6"/><circle cx="124" cy="134" r="8" fill="#f49ac2" opacity=".6"/><path d="M96 132 L104 132 L100 138 Z" fill="#e06b8b"/><path d="M100 138 Q94 145 88 141 M100 138 Q106 145 112 141" stroke="#3b2410" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 130 L52 126 M70 136 L52 138 M130 130 L148 126 M130 136 L148 138" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/></svg>`},
 
-{id:'cow',text:'Mooo, happy birthday Najmeh!',pitch:.5,rate:.85,
+{id:'cow',text:'Mooo, happy birthday Najjmeh!',pitch:.5,rate:.85,
 svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="58" ry="48" fill="#fff"/><ellipse cx="80" cy="190" rx="18" ry="14" fill="#2c3e50" opacity=".7"/><ellipse cx="125" cy="215" rx="16" ry="12" fill="#2c3e50" opacity=".7"/><g class="clap-arm left"><ellipse cx="50" cy="178" rx="16" ry="26" fill="#ecf0f1"/></g><g class="clap-arm right"><ellipse cx="150" cy="178" rx="16" ry="26" fill="#ecf0f1"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="100" cy="110" r="46" fill="#fff"/><ellipse cx="100" cy="130" rx="30" ry="22" fill="#f9c4c4"/><circle cx="84" cy="100" r="7" fill="#2c2c2c"/><circle cx="116" cy="100" r="7" fill="#2c2c2c"/><ellipse cx="90" cy="128" rx="4" ry="5" fill="#7f8c8d"/><ellipse cx="110" cy="128" rx="4" ry="5" fill="#7f8c8d"/><path d="M60 78 Q50 50 70 60 M140 78 Q150 50 130 60" stroke="#f1c40f" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`},
 
-{id:'duck',text:'Quack quack, happy birthday Najmeh!',pitch:1.7,rate:1.05,
+{id:'duck',text:'Quack quack, happy birthday Najjmeh!',pitch:1.7,rate:1.05,
 svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="55" ry="46" fill="#f7dc6f"/><ellipse cx="100" cy="212" rx="34" ry="28" fill="#f9e79f"/><path d="M150 180 Q182 152 172 120 Q160 150 138 165 Z" fill="#f1c40f"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="15" ry="26" fill="#f7dc6f"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="15" ry="26" fill="#f7dc6f"/></g><circle cx="100" cy="105" r="44" fill="#f7dc6f"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><ellipse cx="100" cy="120" rx="22" ry="10" fill="#f39c12"/><path d="M80 120 Q100 130 120 120" stroke="#d68910" stroke-width="2" fill="none"/></svg>`}
 ];
 
@@ -435,7 +444,7 @@ el.innerHTML='<div class="speech">'+a.text+'</div>'+a.svg;
 el.addEventListener('click',function(e){
 e.stopPropagation();
 
-// پخش جمله اختصاصی همین حیوان
+// پخش جمله مخصوص همین حیوان
 playSound(a);
 
 const bubble=el.querySelector('.speech');
@@ -821,5 +830,4 @@ document.getElementById('wish').classList.add('show');
 });
 </script>
 </body>
-</html>
- 
+ </html>
