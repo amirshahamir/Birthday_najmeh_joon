@@ -407,7 +407,7 @@
     to   { opacity:1; transform:scale(1.08); }
   }
 
-  /* ===== ستاره‌ی آرزو — اصلاح‌شده ===== */
+  /* ===== ستاره‌ی آرزو ===== */
   .wish-star-anim {
     position:fixed;
     z-index:100;
@@ -521,6 +521,13 @@
     border:6px solid transparent; border-top-color:#fff; border-bottom:0;
   }
 
+  /* دکمه فعال‌سازی صدا */
+  #unlockAudioBtn {
+    background: linear-gradient(135deg, rgba(34,197,94,.6), rgba(56,189,248,.6));
+    margin-top: 5px;
+    font-size: 0.9rem;
+  }
+
   @media (max-width:600px) {
     .saturn-wrap { top:3%; left:3%; width:34vw; height:34vw; }
     .sun-wrap { top:5%; right:3%; width:22vw; height:22vw; }
@@ -576,6 +583,8 @@
   <h1>نجمه</h1>
   <div class="sub">✨ Happy Birthday, my galaxy star ✨</div>
   <div class="sub small">امروز روز توست... <span>آرزو می‌کنم هر ستاره‌ای که می‌بینی برات آرزو کنه 🌟</span></div>
+
+  <button class="btn" id="unlockAudioBtn">🔊 فعال‌سازی صدای حیوانات (اول اینجا کلیک کن)</button>
 
   <div class="spotify-box">
     <div class="label">🎵 آهنگ تولدت (روی دکمه Play بزن)</div>
@@ -798,6 +807,16 @@ function speak(text, pitch, rate){
   } catch(e) {}
 }
 
+/* ===== دکمه فعال‌سازی صدا ===== */
+document.getElementById('unlockAudioBtn').addEventListener('click', function() {
+  // یک پیام کوتاه پخش می‌کنیم تا مرورگر صدا رو آنلاک کنه
+  const u = new SpeechSynthesisUtterance(" ");
+  u.volume = 0.1; // تقریبا بی‌صدا
+  speechSynthesis.speak(u);
+  this.textContent = "✅ صدا فعال شد! حالا روی حیوونا کلیک کن";
+  this.style.background = "linear-gradient(135deg, rgba(34,197,94,.8), rgba(56,189,248,.8))";
+});
+
 /* ===== حیوانات ===== */
 const ANIMALS = [
   { id:'rooster', text:'Najmeh joon, happy birthday!', pitch:1.4, rate:0.85,
@@ -874,7 +893,7 @@ const ANIMALS = [
 })();
 
 /* ================================================
-   بخش عکس گرفتن — با پیام خطای بهتر
+   بخش عکس گرفتن
    ================================================ */
 (function initSelfie(){
   const openBtn   = document.getElementById('openCamBtn');
@@ -903,7 +922,6 @@ const ANIMALS = [
     }
   }
 
-  // بررسی محیط امن
   function checkSecureContext(){
     const isSecure = window.isSecureContext
       || location.protocol === 'https:'
@@ -1053,9 +1071,7 @@ const ANIMALS = [
   });
 })();
 
-/* ================================================
-   آرزوها — نسخه اصلاح‌شده (z-index 100)
-   ================================================ */
+/* ===== آرزوها ===== */
 (function initWishStars(){
   const input   = document.getElementById('wishInput');
   const counter = document.getElementById('wishCount');
@@ -1230,4 +1246,4 @@ document.getElementById('surpriseBtn').addEventListener('click', function(){
 });
 </script>
 </body>
-</html>
+ </html>
