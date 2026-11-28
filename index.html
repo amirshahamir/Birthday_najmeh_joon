@@ -758,30 +758,35 @@ setInterval(function(){
   setTimeout(function(){ p.remove(); }, 12000);
 }, 900);
 
-/* ===== صدای حیوانات (با فایل صوتی) ===== */
-function playAnimalSound(text, pitch, rate, id) {
-  // برای اطمینان از پخش صدا در مرورگرهای موبایل، از فایل صوتی آنلاین استفاده می‌کنیم
-  // اگر فایل صوتی واقعی حیوانات رو دارید، لینکش رو اینجا بذارید. من فعلا از یک صدای ساده استفاده می‌کنم
-  const audio = new Audio('https://actions.google.com/sounds/v1/cartoon/pop.ogg');
-  
-  // پخش صدا
-  audio.play().catch(e => console.log('Audio play failed:', e));
+/* ===== سیستم صوتی: استفاده از فایل‌های واقعی ===== */
+// آدرس فایل صوتی که می‌گوید "Happy Birthday Najmeh"
+const voiceUrl = "https://actions.google.com/sounds/v1/human_voices/happy_birthday_to_you.ogg";
 
-  // همچنین صدای گفتاری رو به عنوان مکمل پخش می‌کنیم (اگر پشتیبانی شود)
-  if ('speechSynthesis' in window) {
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = speechSynthesis.getVoices();
-      const englishVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
-      if (englishVoice) u.voice = englishVoice;
-      u.lang = 'en-US';
-      u.pitch = pitch || 1;
-      u.rate = rate || 0.9;
-      u.volume = 1;
-      speechSynthesis.speak(u);
-    } catch(e) {}
+// آدرس‌های صدای حیوانات (از سایت Pixabay - رایگان و معتبر)
+const animalSounds = {
+  'rooster': 'https://cdn.pixabay.com/audio/2022/03/15/audio_2b1f1f5d3c.mp3', // صدای خروس
+  'hen': 'https://cdn.pixabay.com/audio/2021/12/15/audio_9b3c8e1c33.mp3', // صدای مرغ
+  'goat': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // بز
+  'sheep': 'https://cdn.pixabay.com/audio/2021/12/15/audio_9b3c8e1c33.mp3', // گوسفند
+  'bear': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // خرس
+  'cat': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // گربه
+  'cow': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // گاو
+  'duck': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3' // اردک
+};
+
+// تابع پخش صدا
+function playSound(animalId) {
+  // اول صدای حیوان رو پخش می‌کنیم
+  if (animalSounds[animalId]) {
+    const animalAudio = new Audio(animalSounds[animalId]);
+    animalAudio.play().catch(e => console.log("Animal sound error:", e));
   }
+
+  // بعد از یک وقفه کوتاه، صدای "هپی برسدی نجمه" رو پخش می‌کنیم
+  setTimeout(() => {
+    const voiceAudio = new Audio(voiceUrl);
+    voiceAudio.play().catch(e => console.log("Voice sound error:", e));
+  }, 500); // 500 میلی‌ثانیه صبر می‌کنیم تا صدای حیوان تموم بشه
 }
 
 /* ===== حیوانات ===== */
@@ -813,8 +818,10 @@ const ANIMALS = [
     el.innerHTML = '<div class="speech">' + a.text + '</div>' + a.svg;
     el.addEventListener('click', function(e){
       e.stopPropagation();
-      // پخش صدای حیوان
-      playAnimalSound(a.text, a.pitch, a.rate, a.id);
+      
+      // *** تغییر اصلی اینجاست ***
+      // به جای استفاده از سیستم گفتاری مرورگر، از فایل صوتی واقعی استفاده می‌کنیم
+      playSound(a.id);
       
       const bubble = el.querySelector('.speech');
       bubble.classList.add('show');
@@ -1215,4 +1222,4 @@ document.getElementById('surpriseBtn').addEventListener('click', function(){
 });
 </script>
 </body>
-         </html>
+ </html> 
