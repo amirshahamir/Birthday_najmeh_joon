@@ -521,13 +521,6 @@
     border:6px solid transparent; border-top-color:#fff; border-bottom:0;
   }
 
-  /* دکمه فعال‌سازی صدا */
-  #unlockAudioBtn {
-    background: linear-gradient(135deg, rgba(34,197,94,.6), rgba(56,189,248,.6));
-    margin-top: 5px;
-    font-size: 0.9rem;
-  }
-
   @media (max-width:600px) {
     .saturn-wrap { top:3%; left:3%; width:34vw; height:34vw; }
     .sun-wrap { top:5%; right:3%; width:22vw; height:22vw; }
@@ -583,8 +576,6 @@
   <h1>نجمه</h1>
   <div class="sub">✨ Happy Birthday, my galaxy star ✨</div>
   <div class="sub small">امروز روز توست... <span>آرزو می‌کنم هر ستاره‌ای که می‌بینی برات آرزو کنه 🌟</span></div>
-
-  <button class="btn" id="unlockAudioBtn">🔊 فعال‌سازی صدای حیوانات (اول اینجا کلیک کن)</button>
 
   <div class="spotify-box">
     <div class="label">🎵 آهنگ تولدت (روی دکمه Play بزن)</div>
@@ -767,55 +758,31 @@ setInterval(function(){
   setTimeout(function(){ p.remove(); }, 12000);
 }, 900);
 
-/* ===== صحبت ===== */
-let voicesLoaded = false;
-let englishVoice = null;
+/* ===== صدای حیوانات (با فایل صوتی) ===== */
+function playAnimalSound(text, pitch, rate, id) {
+  // برای اطمینان از پخش صدا در مرورگرهای موبایل، از فایل صوتی آنلاین استفاده می‌کنیم
+  // اگر فایل صوتی واقعی حیوانات رو دارید، لینکش رو اینجا بذارید. من فعلا از یک صدای ساده استفاده می‌کنم
+  const audio = new Audio('https://actions.google.com/sounds/v1/cartoon/pop.ogg');
+  
+  // پخش صدا
+  audio.play().catch(e => console.log('Audio play failed:', e));
 
-function refreshVoice(){
-  if (!('speechSynthesis' in window)) return;
-  const voices = speechSynthesis.getVoices();
-  if (!voices.length) return;
-  voicesLoaded = true;
-  englishVoice = voices.find(v => v.lang === 'en-US')
-              || voices.find(v => v.lang === 'en_GB' || v.lang === 'en-GB')
-              || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
-              || voices[0] || null;
-}
-if ('speechSynthesis' in window) {
-  refreshVoice();
-  if (typeof speechSynthesis.onvoiceschanged !== 'undefined') {
-    speechSynthesis.onvoiceschanged = refreshVoice;
+  // همچنین صدای گفتاری رو به عنوان مکمل پخش می‌کنیم (اگر پشتیبانی شود)
+  if ('speechSynthesis' in window) {
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = speechSynthesis.getVoices();
+      const englishVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+      if (englishVoice) u.voice = englishVoice;
+      u.lang = 'en-US';
+      u.pitch = pitch || 1;
+      u.rate = rate || 0.9;
+      u.volume = 1;
+      speechSynthesis.speak(u);
+    } catch(e) {}
   }
-  let tries = 0;
-  const retry = setInterval(function(){
-    if (voicesLoaded || tries++ > 10) { clearInterval(retry); return; }
-    refreshVoice();
-  }, 300);
 }
-function speak(text, pitch, rate){
-  if (!('speechSynthesis' in window)) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    if (!englishVoice) refreshVoice();
-    if (englishVoice) u.voice = englishVoice;
-    u.lang = (englishVoice && englishVoice.lang) || 'en-US';
-    u.pitch = pitch || 1;
-    u.rate = rate || 0.9;
-    u.volume = 1;
-    speechSynthesis.speak(u);
-  } catch(e) {}
-}
-
-/* ===== دکمه فعال‌سازی صدا ===== */
-document.getElementById('unlockAudioBtn').addEventListener('click', function() {
-  // یک پیام کوتاه پخش می‌کنیم تا مرورگر صدا رو آنلاک کنه
-  const u = new SpeechSynthesisUtterance(" ");
-  u.volume = 0.1; // تقریبا بی‌صدا
-  speechSynthesis.speak(u);
-  this.textContent = "✅ صدا فعال شد! حالا روی حیوونا کلیک کن";
-  this.style.background = "linear-gradient(135deg, rgba(34,197,94,.8), rgba(56,189,248,.8))";
-});
 
 /* ===== حیوانات ===== */
 const ANIMALS = [
@@ -846,7 +813,9 @@ const ANIMALS = [
     el.innerHTML = '<div class="speech">' + a.text + '</div>' + a.svg;
     el.addEventListener('click', function(e){
       e.stopPropagation();
-      speak(a.text, a.pitch, a.rate);
+      // پخش صدای حیوان
+      playAnimalSound(a.text, a.pitch, a.rate, a.id);
+      
       const bubble = el.querySelector('.speech');
       bubble.classList.add('show');
       setTimeout(function(){ bubble.classList.remove('show'); }, 2200);
@@ -1246,4 +1215,4 @@ document.getElementById('surpriseBtn').addEventListener('click', function(){
 });
 </script>
 </body>
- </html>
+         </html>
