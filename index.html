@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,565 +6,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🎂 Happy Birthday Najmeh 🎂</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { min-height:100%; font-family:'Vazirmatn', sans-serif; background:#000; overflow-x:hidden; }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;font-family:'Vazirmatn',sans-serif;background:#000;overflow-x:hidden}
 
-  #sky {
-    position:fixed; inset:0; z-index:0;
-    background:
-      radial-gradient(ellipse at 20% 30%, rgba(120,60,200,.35), transparent 55%),
-      radial-gradient(ellipse at 80% 70%, rgba(30,120,220,.35), transparent 55%),
-      radial-gradient(ellipse at 50% 50%, rgba(200,50,150,.18), transparent 60%),
-      radial-gradient(ellipse at 50% 50%, #0a0420 0%, #05010f 60%, #000 100%);
-  }
-  #stars { position:fixed; inset:0; z-index:1; pointer-events:none; }
-  .star { position:absolute; background:#fff; border-radius:50%; animation:twinkle ease-in-out infinite; }
-  @keyframes twinkle { 0%,100%{opacity:.2; transform:scale(.6);} 50%{opacity:1; transform:scale(1.3);} }
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 30%,rgba(120,60,200,.35),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(30,120,220,.35),transparent 55%),radial-gradient(ellipse at 50% 50%,rgba(200,50,150,.18),transparent 60%),radial-gradient(ellipse at 50% 50%,#0a0420 0%,#05010f 60%,#000 100%)}
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
 
-  .shooting-star {
-    position:fixed; z-index:2; width:3px; height:3px; background:#fff; border-radius:50%;
-    box-shadow:0 0 8px 2px rgba(255,255,255,.9), -60px 0 20px 1px rgba(180,220,255,.6);
-    animation: shoot 1.6s linear forwards; pointer-events:none;
-  }
-  @keyframes shoot {
-    0% { transform:translate(0,0) rotate(35deg); opacity:0; }
-    10%{ opacity:1; }
-    100%{ transform:translate(420px, 300px) rotate(35deg); opacity:0; }
-  }
+.shooting-star{position:fixed;z-index:2;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 8px 2px rgba(255,255,255,.9),-60px 0 20px 1px rgba(180,220,255,.6);animation:shoot 1.6s linear forwards;pointer-events:none}
+@keyframes shoot{0%{transform:translate(0,0) rotate(35deg);opacity:0}10%{opacity:1}100%{transform:translate(420px,300px) rotate(35deg);opacity:0}}
 
-  .planet { position:fixed; z-index:2; pointer-events:none; border-radius:50%; }
+.planet{position:fixed;z-index:2;pointer-events:none;border-radius:50%}
+.sun-wrap{top:10%;right:8%;width:min(20vw,140px);height:min(20vw,140px);animation:sunFloat 8s ease-in-out infinite}
+@keyframes sunFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sun-body{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff9c4 0%,#ffe066 30%,#ffb300 70%,#ff8800 100%);box-shadow:0 0 40px rgba(255,200,50,.8),0 0 80px rgba(255,150,0,.4),0 0 120px rgba(255,100,0,.2);position:relative}
+.sun-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sun-face svg{width:75%;height:75%}
 
-  .sun-wrap { top:10%; right:8%; width:min(20vw,140px); height:min(20vw,140px); }
-  @keyframes sunFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
-  .sun-wrap { animation:sunFloat 8s ease-in-out infinite; }
-  .sun-body {
-    width:100%; height:100%; border-radius:50%;
-    background:radial-gradient(circle at 40% 35%, #fff9c4 0%, #ffe066 30%, #ffb300 70%, #ff8800 100%);
-    box-shadow:0 0 40px rgba(255,200,50,.8), 0 0 80px rgba(255,150,0,.4), 0 0 120px rgba(255,100,0,.2);
-    position:relative;
-  }
-  .sun-face { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
-  .sun-face svg { width:75%; height:75%; }
+.saturn-wrap{top:6%;left:5%;width:min(28vw,200px);height:min(28vw,200px);animation:saturnFloat 12s ease-in-out infinite}
+@keyframes saturnFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+.saturn-body{position:absolute;top:50%;left:50%;width:56%;height:56%;transform:translate(-50%,-50%);border-radius:50%;z-index:1;background:radial-gradient(circle at 35% 30%,#ffe9c7 0%,#f5c97a 25%,#d99a4e 55%,#a86b2e 80%,#6b3f16 100%);box-shadow:inset -14px -10px 30px rgba(0,0,0,.55),inset 8px 6px 20px rgba(255,235,190,.5),0 0 40px rgba(245,201,122,.45),0 0 80px rgba(217,154,78,.25)}
+.saturn-body::before{content:'';position:absolute;inset:0;border-radius:50%;filter:blur(1px);background:repeating-linear-gradient(100deg,rgba(140,90,40,.22) 0 6%,rgba(255,230,190,.12) 6% 10%,rgba(160,105,50,.18) 10% 15%)}
+.saturn-ring{position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%) rotate(-18deg) scaleY(.34);border-radius:50%;background:radial-gradient(closest-side,transparent 0 42%,rgba(255,225,170,.85) 43% 52%,rgba(200,150,80,.65) 53% 60%,rgba(255,235,200,.5) 61% 66%,transparent 67%);box-shadow:0 0 25px rgba(255,220,160,.4)}
+.saturn-ring.back{z-index:0}
+.saturn-ring.front{z-index:2;clip-path:inset(50% 0 0 0)}
 
-  .saturn-wrap {
-    top:6%; left:5%; width:min(28vw, 200px); height:min(28vw, 200px);
-    animation:saturnFloat 12s ease-in-out infinite;
-  }
-  @keyframes saturnFloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-16px) rotate(2deg);} }
-  .saturn-body {
-    position:absolute; top:50%; left:50%; width:56%; height:56%;
-    transform:translate(-50%,-50%); border-radius:50%; z-index:1;
-    background:radial-gradient(circle at 35% 30%, #ffe9c7 0%, #f5c97a 25%, #d99a4e 55%, #a86b2e 80%, #6b3f16 100%);
-    box-shadow:inset -14px -10px 30px rgba(0,0,0,.55), inset 8px 6px 20px rgba(255,235,190,.5),
-               0 0 40px rgba(245,201,122,.45), 0 0 80px rgba(217,154,78,.25);
-  }
-  .saturn-body::before {
-    content:''; position:absolute; inset:0; border-radius:50%; filter:blur(1px);
-    background:repeating-linear-gradient(100deg,
-      rgba(140,90,40,.22) 0 6%, rgba(255,230,190,.12) 6% 10%, rgba(160,105,50,.18) 10% 15%);
-  }
-  .saturn-ring {
-    position:absolute; top:50%; left:50%; width:100%; height:100%;
-    transform:translate(-50%,-50%) rotate(-18deg) scaleY(.34); border-radius:50%;
-    background:radial-gradient(closest-side, transparent 0 42%,
-      rgba(255,225,170,.85) 43% 52%, rgba(200,150,80,.65) 53% 60%,
-      rgba(255,235,200,.5) 61% 66%, transparent 67%);
-    box-shadow:0 0 25px rgba(255,220,160,.4);
-  }
-  .saturn-ring.back { z-index:0; }
-  .saturn-ring.front { z-index:2; clip-path:inset(50% 0 0 0); }
+.jupiter{top:32%;right:3%;width:min(16vw,110px);height:min(16vw,110px);background:radial-gradient(circle at 35% 30%,#e8c9a0 0%,#d4a574 40%,#b8845a 70%,#8b5a3c 100%);box-shadow:inset -8px -6px 20px rgba(0,0,0,.5),0 0 30px rgba(212,165,116,.4);animation:floatSlow 14s ease-in-out infinite}
+.jupiter::after{content:'';position:absolute;top:40%;left:20%;width:60%;height:8%;background:rgba(180,120,80,.5);border-radius:50%;filter:blur(2px)}
+.mars{top:60%;left:4%;width:min(10vw,70px);height:min(10vw,70px);background:radial-gradient(circle at 35% 30%,#ff8a65 0%,#e64a19 50%,#bf360c 100%);box-shadow:inset -5px -4px 12px rgba(0,0,0,.5),0 0 20px rgba(230,74,25,.4);animation:floatSlow 10s ease-in-out infinite reverse}
+.venus{top:45%;right:12%;width:min(11vw,80px);height:min(11vw,80px);background:radial-gradient(circle at 35% 30%,#fff9c4 0%,#ffe082 40%,#ffb74d 100%);box-shadow:inset -5px -4px 12px rgba(0,0,0,.4),0 0 25px rgba(255,224,130,.5);animation:floatSlow 11s ease-in-out infinite}
+.mercury{top:78%;right:8%;width:min(7vw,50px);height:min(7vw,50px);background:radial-gradient(circle at 35% 30%,#cfd8dc 0%,#90a4ae 50%,#546e7a 100%);box-shadow:inset -4px -3px 10px rgba(0,0,0,.5),0 0 15px rgba(144,164,174,.4);animation:floatSlow 9s ease-in-out infinite reverse}
+.neptune{top:70%;right:2%;width:min(9vw,65px);height:min(9vw,65px);background:radial-gradient(circle at 35% 30%,#90caf9 0%,#3f51b5 50%,#1a237e 100%);box-shadow:inset -4px -3px 12px rgba(0,0,0,.6),0 0 25px rgba(63,81,181,.5);animation:floatSlow 13s ease-in-out infinite}
+.uranus{top:20%;left:3%;width:min(8vw,55px);height:min(8vw,55px);background:radial-gradient(circle at 35% 30%,#b2ebf2 0%,#4dd0e1 50%,#00838f 100%);box-shadow:inset -4px -3px 12px rgba(0,0,0,.4),0 0 20px rgba(77,208,225,.4);animation:floatSlow 12s ease-in-out infinite reverse}
+@keyframes floatSlow{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(3deg)}}
 
-  .jupiter { top:32%; right:3%; width:min(16vw,110px); height:min(16vw,110px);
-    background:radial-gradient(circle at 35% 30%, #e8c9a0 0%, #d4a574 40%, #b8845a 70%, #8b5a3c 100%);
-    box-shadow:inset -8px -6px 20px rgba(0,0,0,.5), 0 0 30px rgba(212,165,116,.4);
-    animation:floatSlow 14s ease-in-out infinite; }
-  .jupiter::after { content:''; position:absolute; top:40%; left:20%; width:60%; height:8%;
-    background:rgba(180,120,80,.5); border-radius:50%; filter:blur(2px); }
+.wrap{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;text-align:center;padding:24px 14px 340px}
+h1{font-size:clamp(2.6rem,10vw,7rem);font-weight:900;letter-spacing:.05em;background:linear-gradient(90deg,#ffd6ff,#b388ff,#66e0ff,#ffd6ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite,floaty 4s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(179,136,255,.8)) drop-shadow(0 0 40px rgba(102,224,255,.5));position:relative}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+h1::before{content:'نجمه';position:absolute;inset:0;z-index:-1;color:#8b5cf6;filter:blur(28px);opacity:.7}
+.sub{font-size:clamp(.95rem,3vw,1.5rem);color:#e6dcff;font-weight:700;text-shadow:0 0 12px rgba(180,140,255,.9)}
+.sub.small{font-size:clamp(.8rem,2.4vw,1.05rem);font-weight:400;color:#c4b5fd}
+.sub.small span{color:#ffd6ff}
 
-  .mars { top:60%; left:4%; width:min(10vw,70px); height:min(10vw,70px);
-    background:radial-gradient(circle at 35% 30%, #ff8a65 0%, #e64a19 50%, #bf360c 100%);
-    box-shadow:inset -5px -4px 12px rgba(0,0,0,.5), 0 0 20px rgba(230,74,25,.4);
-    animation:floatSlow 10s ease-in-out infinite reverse; }
+.spotify-box{width:min(92vw,420px);border-radius:16px;overflow:hidden;box-shadow:0 0 30px rgba(30,215,96,.35),0 0 60px rgba(139,92,246,.25);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.spotify-box .label{font-size:.8rem;color:#c4b5fd;padding:8px 12px 4px;font-weight:700}
+.spotify-box iframe{display:block;width:100%;border:0}
 
-  .venus { top:45%; right:12%; width:min(11vw,80px); height:min(11vw,80px);
-    background:radial-gradient(circle at 35% 30%, #fff9c4 0%, #ffe082 40%, #ffb74d 100%);
-    box-shadow:inset -5px -4px 12px rgba(0,0,0,.4), 0 0 25px rgba(255,224,130,.5);
-    animation:floatSlow 11s ease-in-out infinite; }
+.cake-area{position:relative;width:320px;max-width:94vw;height:210px;margin-top:8px;display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.girl{position:relative;width:120px;height:160px;flex-shrink:0;transition:transform .5s ease;transform-origin:bottom center;animation:girlBounce 2s ease-in-out infinite}
+@keyframes girlBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.girl.blow{animation:none;transform:rotate(10deg) translateX(-20px) translateY(-2px)}
+.girl svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 12px rgba(139,92,246,.4))}
+.cake{position:relative;width:140px;height:120px;cursor:pointer;flex-shrink:0;margin-bottom:8px;animation:floaty 3s ease-in-out infinite}
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:8px}
+.layer.bottom{bottom:0;width:140px;height:38px;background:linear-gradient(#c084fc,#7c3aed);box-shadow:0 0 20px rgba(192,132,252,.6)}
+.layer.mid{bottom:34px;width:110px;height:34px;background:linear-gradient(#f0abfc,#a855f7)}
+.layer.top{bottom:64px;width:80px;height:30px;background:linear-gradient(#fbcfe8,#e879f9)}
+.icing{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);width:84px;height:12px;background:#fff5fb;border-radius:10px;box-shadow:0 0 12px rgba(255,255,255,.8)}
+.flame{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);width:12px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 80%,#fff 0%,#ffd166 40%,#ff7b00 80%);box-shadow:0 0 22px #ff9d00,0 0 40px #ff6a00;animation:flicker .25s infinite alternate;transition:opacity .4s,transform .4s;z-index:3}
+.flame.out{opacity:0;transform:translateX(-50%) scale(0)}
+@keyframes flicker{from{transform:translateX(-50%) scale(1) rotate(-3deg)}to{transform:translateX(-50%) scale(1.15) rotate(3deg)}}
 
-  .mercury { top:78%; right:8%; width:min(7vw,50px); height:min(7vw,50px);
-    background:radial-gradient(circle at 35% 30%, #cfd8dc 0%, #90a4ae 50%, #546e7a 100%);
-    box-shadow:inset -4px -3px 10px rgba(0,0,0,.5), 0 0 15px rgba(144,164,174,.4);
-    animation:floatSlow 9s ease-in-out infinite reverse; }
+.panel{width:min(92vw,480px);padding:16px 18px;border-radius:18px;border:1.5px solid rgba(180,140,255,.5);background:linear-gradient(135deg,rgba(60,20,110,.55),rgba(20,10,50,.65));backdrop-filter:blur(10px);box-shadow:0 0 30px rgba(139,92,246,.4),inset 0 0 30px rgba(255,255,255,.05)}
+.panel h2{font-size:1.05rem;color:#ffd6ff;margin-bottom:10px;text-shadow:0 0 10px rgba(255,214,255,.6)}
+.fortune-text{min-height:80px;color:#e6dcff;font-size:.95rem;line-height:1.9;transition:opacity .3s}
+.fortune-text .poem{color:#b388ff;font-weight:700;margin-bottom:8px;display:block}
+.fortune-text .meaning{color:#c4b5fd;font-size:.88rem}
+.btn{margin-top:12px;font-family:'Vazirmatn',sans-serif;font-weight:700;font-size:.95rem;padding:10px 24px;border-radius:50px;cursor:pointer;border:1.5px solid rgba(255,255,255,.35);color:#fff;background:linear-gradient(135deg,rgba(236,72,153,.45),rgba(139,92,246,.45));box-shadow:0 0 20px rgba(236,72,153,.4);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.05)}
+.btn:active{transform:scale(.96)}
 
-  .neptune { top:70%; right:2%; width:min(9vw,65px); height:min(9vw,65px);
-    background:radial-gradient(circle at 35% 30%, #90caf9 0%, #3f51b5 50%, #1a237e 100%);
-    box-shadow:inset -4px -3px 12px rgba(0,0,0,.6), 0 0 25px rgba(63,81,181,.5);
-    animation:floatSlow 13s ease-in-out infinite; }
+.wish-box textarea{width:100%;min-height:70px;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(180,140,255,.4);background:rgba(10,5,30,.7);color:#e6dcff;font-family:'Vazirmatn',sans-serif;font-size:.92rem;line-height:1.7;resize:vertical;outline:none;transition:border-color .25s,box-shadow .25s}
+.wish-box textarea:focus{border-color:#b388ff;box-shadow:0 0 15px rgba(179,136,255,.5)}
+.wish-box textarea::placeholder{color:#7c6aa8}
+.wish-box .counter{text-align:left;font-size:.72rem;color:#a78bfa;margin-top:4px;padding:0 4px}
+.wish-btn{background:linear-gradient(135deg,rgba(139,92,246,.7),rgba(56,189,248,.55));box-shadow:0 0 25px rgba(139,92,246,.5)}
+.wish-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.wish-hint{font-size:.78rem;color:#c4b5fd;margin-top:8px;min-height:1em}
 
-  .uranus { top:20%; left:3%; width:min(8vw,55px); height:min(8vw,55px);
-    background:radial-gradient(circle at 35% 30%, #b2ebf2 0%, #4dd0e1 50%, #00838f 100%);
-    box-shadow:inset -4px -3px 12px rgba(0,0,0,.4), 0 0 20px rgba(77,208,225,.4);
-    animation:floatSlow 12s ease-in-out infinite reverse; }
+.story-box{width:min(92vw,520px);padding:18px 20px;border-radius:18px;border:1.5px solid rgba(180,140,255,.5);background:linear-gradient(135deg,rgba(40,15,80,.7),rgba(15,5,40,.8));backdrop-filter:blur(10px);box-shadow:0 0 30px rgba(139,92,246,.4),inset 0 0 30px rgba(255,255,255,.04)}
+.story-box h2{font-size:1.1rem;color:#ffd6ff;margin-bottom:10px;text-shadow:0 0 10px rgba(255,214,255,.6)}
+.story-content{max-height:0;overflow:hidden;transition:max-height 1.2s ease;text-align:right;color:#e6dcff;font-size:.9rem;line-height:2}
+.story-content.open{max-height:3500px}
+.story-content p{margin-bottom:12px}
+.story-content .highlight{color:#ffd6ff;font-weight:700}
+.story-content .sad{color:#a78bfa;font-style:italic}
+.story-content .happy{color:#7dd3fc;font-weight:700}
+.story-content .loop{display:block;margin-top:16px;padding:12px 14px;border-right:3px solid #b388ff;background:rgba(139,92,246,.15);border-radius:10px;color:#e0d4ff;font-size:.88rem;line-height:1.9}
+.story-toggle{background:linear-gradient(135deg,rgba(236,72,153,.4),rgba(139,92,246,.4));box-shadow:0 0 20px rgba(236,72,153,.4)}
 
-  @keyframes floatSlow { 0%,100%{transform:translateY(0) rotate(0);} 50%{transform:translateY(-12px) rotate(3deg);} }
+.selfie-box{width:min(92vw,480px);padding:18px 18px 16px;border-radius:18px;border:1.5px solid rgba(255,182,217,.5);background:linear-gradient(135deg,rgba(80,20,90,.6),rgba(40,10,60,.7));backdrop-filter:blur(10px);box-shadow:0 0 30px rgba(255,105,180,.3),inset 0 0 30px rgba(255,255,255,.04)}
+.selfie-box h2{font-size:1.05rem;color:#ffd6ff;margin-bottom:10px;text-shadow:0 0 10px rgba(255,214,255,.6)}
+.selfie-box p.hint{font-size:.8rem;color:#f9a8d4;margin-bottom:10px}
+.cam-wrap{position:relative;width:100%;aspect-ratio:1/1;max-height:300px;border-radius:14px;overflow:hidden;background:#0a0514;border:1px solid rgba(255,182,217,.3);display:none;margin-bottom:12px}
+.cam-wrap.active{display:block}
+.cam-wrap video,.cam-wrap canvas{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam-wrap canvas{display:none}
+.selfie-preview{position:relative;width:100%;aspect-ratio:1/1;max-height:300px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,182,217,.5);box-shadow:0 0 25px rgba(255,105,180,.4);display:none;margin-bottom:12px;background:#0a0514}
+.selfie-preview.active{display:block}
+.selfie-preview img{width:100%;height:100%;object-fit:cover}
+.selfie-buttons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.selfie-buttons .btn{margin-top:0;font-size:.88rem;padding:9px 18px}
+.btn-capture{background:linear-gradient(135deg,rgba(255,105,180,.7),rgba(236,72,153,.7))}
+.btn-save{background:linear-gradient(135deg,rgba(34,197,94,.6),rgba(56,189,248,.55))}
+.btn-send{background:linear-gradient(135deg,rgba(139,92,246,.7),rgba(56,189,248,.55))}
+.btn-cancel{background:linear-gradient(135deg,rgba(120,120,140,.5),rgba(80,80,100,.5))}
+.selfie-status{font-size:.8rem;color:#f9a8d4;margin-top:10px;min-height:1em}
 
-  .wrap {
-    position:relative; z-index:10; min-height:100vh;
-    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
-    gap:16px; text-align:center; padding:24px 14px 340px;
-  }
+.selfie-fly{position:fixed;z-index:100;width:120px;height:120px;border-radius:16px;object-fit:cover;border:3px solid #ff69b4;box-shadow:0 0 30px #ff69b4,0 0 60px #ec4899;pointer-events:none;animation:selfieFly 3.5s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes selfieFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}30%{transform:translate(-50%,-50%) scale(1.3) rotate(-8deg);opacity:1}60%{transform:translate(calc(-50% + 80px),calc(-50% - 120px)) scale(1.1) rotate(10deg);opacity:1}100%{transform:translate(calc(-50% - 40px),calc(-50% - 500px)) scale(.4) rotate(25deg);opacity:0}}
+.sky-selfie{position:fixed;z-index:3;width:50px;height:50px;border-radius:8px;object-fit:cover;border:2px solid #ff69b4;box-shadow:0 0 12px #ff69b4,0 0 24px #ec4899;pointer-events:auto;cursor:pointer;animation:selfieGlow 3s ease-in-out infinite alternate}
+@keyframes selfieGlow{from{opacity:.7;transform:scale(.95)}to{opacity:1;transform:scale(1.08)}}
 
-  h1 {
-    font-size:clamp(2.6rem, 10vw, 7rem); font-weight:900; letter-spacing:.05em;
-    background:linear-gradient(90deg,#ffd6ff,#b388ff,#66e0ff,#ffd6ff); background-size:300% 100%;
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:shine 4s linear infinite, floaty 4s ease-in-out infinite;
-    filter:drop-shadow(0 0 18px rgba(179,136,255,.8)) drop-shadow(0 0 40px rgba(102,224,255,.5));
-    position:relative;
-  }
-  @keyframes shine { to{background-position:300% 0;} }
-  @keyframes floaty { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
-  h1::before { content:'نجمه'; position:absolute; inset:0; z-index:-1; color:#8b5cf6; filter:blur(28px); opacity:.7; }
+.wish-star-anim{position:fixed;z-index:100;width:80px;height:80px;pointer-events:none;filter:drop-shadow(0 0 20px #b388ff) drop-shadow(0 0 40px #8b5cf6);animation:wishPop 4s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes wishPop{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}15%{transform:translate(-50%,-50%) scale(2) rotate(20deg);opacity:1}35%{transform:translate(-50%,-50%) scale(2.4) rotate(90deg);opacity:1}55%{transform:translate(calc(-50% + 140px),calc(-50% - 80px)) scale(2.2) rotate(200deg);opacity:1}75%{transform:translate(calc(-50% - 120px),calc(-50% - 200px)) scale(1.8) rotate(360deg);opacity:1}100%{transform:translate(calc(-50% + 40px),calc(-50% - 600px)) scale(.5) rotate(540deg);opacity:0}}
+.sky-wish-star{position:fixed;z-index:3;pointer-events:none;width:24px;height:24px;animation:wishGlow 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #b388ff) drop-shadow(0 0 16px #8b5cf6)}
+@keyframes wishGlow{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.15)}}
+.particle{position:fixed;z-index:5;pointer-events:none;font-size:1.4rem;animation:rise linear forwards;opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(20px) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-110vh) scale(1.2) rotate(40deg)}}
 
-  .sub { font-size:clamp(.95rem, 3vw, 1.5rem); color:#e6dcff; font-weight:700; text-shadow:0 0 12px rgba(180,140,255,.9); }
-  .sub.small { font-size:clamp(.8rem, 2.4vw, 1.05rem); font-weight:400; color:#c4b5fd; }
-  .sub.small span { color:#ffd6ff; }
+#wish{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(30,0,60,.92),rgba(0,0,0,.97));opacity:0;pointer-events:none;transition:opacity .8s;text-align:center;padding:24px}
+#wish.show{opacity:1;pointer-events:auto}
+#wish .msg{font-size:clamp(1.2rem,4.5vw,2.2rem);font-weight:900;color:#ffe9ff;text-shadow:0 0 25px #b388ff,0 0 60px #ff6ad5;line-height:1.9}
+#wish .small{font-size:.55em;color:#c4b5fd;font-weight:400;margin-top:18px}
 
-  .spotify-box {
-    width:min(92vw, 420px); border-radius:16px; overflow:hidden;
-    box-shadow:0 0 30px rgba(30,215,96,.35), 0 0 60px rgba(139,92,246,.25);
-    border:1px solid rgba(255,255,255,.15);
-    background:rgba(255,255,255,.03); backdrop-filter:blur(6px);
-  }
-  .spotify-box .label { font-size:.8rem; color:#c4b5fd; padding:8px 12px 4px; font-weight:700; }
-  .spotify-box iframe { display:block; width:100%; border:0; }
+#cheerStage{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:56;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;padding:0 4vw 6px;pointer-events:none}
+.char{position:relative;width:76px;height:104px;cursor:pointer;pointer-events:auto;flex-shrink:0;animation:hop 1.2s ease-in-out infinite;transform-origin:bottom center;transition:transform .2s}
+.char:hover{transform:scale(1.15)}
+.char:active{transform:scale(.9)}
+.char:nth-child(2n){animation-delay:.3s}
+.char:nth-child(3n){animation-delay:.6s}
+.char:nth-child(4n){animation-delay:.9s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.char svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.clap-arm{transform-box:fill-box;animation:clap .45s ease-in-out infinite alternate}
+.clap-arm.left{transform-origin:85% 15%}
+.clap-arm.right{transform-origin:15% 15%;animation-delay:.22s}
+@keyframes clap{from{transform:rotate(-15deg)}to{transform:rotate(25deg)}}
+.speech{position:absolute;top:-8px;left:50%;transform:translateX(-50%) scale(.6);background:#fff;color:#6b21a8;font-weight:900;font-size:.7rem;padding:5px 9px;border-radius:12px;white-space:nowrap;box-shadow:0 0 15px rgba(255,255,255,.7);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2}
+.speech.show{opacity:1;transform:translateX(-50%) scale(1)}
+.speech::after{content:'';position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 
-  .cake-area {
-    position:relative;
-    width:320px;
-    max-width:94vw;
-    height:210px;
-    margin-top:8px;
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    gap:10px;
-  }
-
-  .girl {
-    position:relative;
-    width:120px;
-    height:160px;
-    flex-shrink:0;
-    transition:transform .5s ease;
-    transform-origin:bottom center;
-    animation: girlBounce 2s ease-in-out infinite;
-  }
-  @keyframes girlBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
-  .girl.blow { animation:none; transform:rotate(10deg) translateX(-20px) translateY(-2px); }
-  .girl svg { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 4px 12px rgba(139,92,246,.4)); }
-
-  .cake {
-    position:relative;
-    width:140px;
-    height:120px;
-    cursor:pointer;
-    flex-shrink:0;
-    margin-bottom:8px;
-    animation:floaty 3s ease-in-out infinite;
-  }
-  .layer { position:absolute; left:50%; transform:translateX(-50%); border-radius:8px; }
-  .layer.bottom { bottom:0; width:140px; height:38px; background:linear-gradient(#c084fc,#7c3aed); box-shadow:0 0 20px rgba(192,132,252,.6); }
-  .layer.mid { bottom:34px; width:110px; height:34px; background:linear-gradient(#f0abfc,#a855f7); }
-  .layer.top { bottom:64px; width:80px; height:30px; background:linear-gradient(#fbcfe8,#e879f9); }
-  .icing { position:absolute; bottom:88px; left:50%; transform:translateX(-50%); width:84px; height:12px; background:#fff5fb; border-radius:10px; box-shadow:0 0 12px rgba(255,255,255,.8); }
-  .flame {
-    position:absolute; bottom:104px; left:50%; transform:translateX(-50%);
-    width:12px; height:20px; border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
-    background:radial-gradient(circle at 50% 80%, #fff 0%, #ffd166 40%, #ff7b00 80%);
-    box-shadow:0 0 22px #ff9d00, 0 0 40px #ff6a00;
-    animation:flicker .25s infinite alternate; transition:opacity .4s, transform .4s;
-    z-index:3;
-  }
-  .flame.out { opacity:0; transform:translateX(-50%) scale(0); }
-  @keyframes flicker { from{transform:translateX(-50%) scale(1) rotate(-3deg);} to{transform:translateX(-50%) scale(1.15) rotate(3deg);} }
-
-  .panel {
-    width:min(92vw, 480px); padding:16px 18px; border-radius:18px;
-    border:1.5px solid rgba(180,140,255,.5);
-    background:linear-gradient(135deg, rgba(60,20,110,.55), rgba(20,10,50,.65));
-    backdrop-filter:blur(10px);
-    box-shadow:0 0 30px rgba(139,92,246,.4), inset 0 0 30px rgba(255,255,255,.05);
-  }
-  .panel h2 { font-size:1.05rem; color:#ffd6ff; margin-bottom:10px; text-shadow:0 0 10px rgba(255,214,255,.6); }
-
-  .fortune-text { min-height:80px; color:#e6dcff; font-size:.95rem; line-height:1.9; transition:opacity .3s; }
-  .fortune-text .poem { color:#b388ff; font-weight:700; margin-bottom:8px; display:block; }
-  .fortune-text .meaning { color:#c4b5fd; font-size:.88rem; }
-
-  .btn {
-    margin-top:12px; font-family:'Vazirmatn',sans-serif; font-weight:700; font-size:.95rem;
-    padding:10px 24px; border-radius:50px; cursor:pointer;
-    border:1.5px solid rgba(255,255,255,.35); color:#fff;
-    background:linear-gradient(135deg, rgba(236,72,153,.45), rgba(139,92,246,.45));
-    box-shadow:0 0 20px rgba(236,72,153,.4);
-    transition:transform .25s, box-shadow .25s;
-  }
-  .btn:hover { transform:translateY(-3px) scale(1.05); }
-  .btn:active { transform:scale(.96); }
-
-  .wish-box textarea {
-    width:100%;
-    min-height:70px;
-    padding:12px 14px;
-    border-radius:12px;
-    border:1.5px solid rgba(180,140,255,.4);
-    background:rgba(10,5,30,.7);
-    color:#e6dcff;
-    font-family:'Vazirmatn',sans-serif;
-    font-size:.92rem;
-    line-height:1.7;
-    resize:vertical;
-    outline:none;
-    transition:border-color .25s, box-shadow .25s;
-  }
-  .wish-box textarea:focus {
-    border-color:#b388ff;
-    box-shadow:0 0 15px rgba(179,136,255,.5);
-  }
-  .wish-box textarea::placeholder { color:#7c6aa8; }
-
-  .wish-box .counter {
-    text-align:left;
-    font-size:.72rem;
-    color:#a78bfa;
-    margin-top:4px;
-    padding:0 4px;
-  }
-
-  .wish-btn {
-    background:linear-gradient(135deg, rgba(139,92,246,.7), rgba(56,189,248,.55));
-    box-shadow:0 0 25px rgba(139,92,246,.5);
-  }
-  .wish-btn:disabled {
-    opacity:.5;
-    cursor:not-allowed;
-    transform:none;
-  }
-
-  .wish-hint {
-    font-size:.78rem;
-    color:#c4b5fd;
-    margin-top:8px;
-    min-height:1em;
-  }
-
-  /* ===== داستان ===== */
-  .story-box {
-    width:min(92vw, 520px);
-    padding:18px 20px;
-    border-radius:18px;
-    border:1.5px solid rgba(180,140,255,.5);
-    background:linear-gradient(135deg, rgba(40,15,80,.7), rgba(15,5,40,.8));
-    backdrop-filter:blur(10px);
-    box-shadow:0 0 30px rgba(139,92,246,.4), inset 0 0 30px rgba(255,255,255,.04);
-  }
-  .story-box h2 {
-    font-size:1.1rem; color:#ffd6ff; margin-bottom:10px;
-    text-shadow:0 0 10px rgba(255,214,255,.6);
-  }
-  .story-content {
-    max-height:0;
-    overflow:hidden;
-    transition:max-height 1.2s ease;
-    text-align:right;
-    color:#e6dcff;
-    font-size:.9rem;
-    line-height:2;
-  }
-  .story-content.open { max-height:3500px; }
-  .story-content p { margin-bottom:12px; }
-  .story-content .highlight { color:#ffd6ff; font-weight:700; }
-  .story-content .sad { color:#a78bfa; font-style:italic; }
-  .story-content .happy { color:#7dd3fc; font-weight:700; }
-  .story-content .loop {
-    display:block;
-    margin-top:16px;
-    padding:12px 14px;
-    border-right:3px solid #b388ff;
-    background:rgba(139,92,246,.15);
-    border-radius:10px;
-    color:#e0d4ff;
-    font-size:.88rem;
-    line-height:1.9;
-  }
-  .story-toggle {
-    background:linear-gradient(135deg, rgba(236,72,153,.4), rgba(139,92,246,.4));
-    box-shadow:0 0 20px rgba(236,72,153,.4);
-  }
-
-  /* ================================================
-     بخش عکس گرفتن
-     ================================================ */
-  .selfie-box {
-    width:min(92vw, 480px);
-    padding:18px 18px 16px;
-    border-radius:18px;
-    border:1.5px solid rgba(255,182,217,.5);
-    background:linear-gradient(135deg, rgba(80,20,90,.6), rgba(40,10,60,.7));
-    backdrop-filter:blur(10px);
-    box-shadow:0 0 30px rgba(255,105,180,.3), inset 0 0 30px rgba(255,255,255,.04);
-  }
-  .selfie-box h2 { font-size:1.05rem; color:#ffd6ff; margin-bottom:10px; text-shadow:0 0 10px rgba(255,214,255,.6); }
-  .selfie-box p.hint { font-size:.8rem; color:#f9a8d4; margin-bottom:10px; }
-
-  .cam-wrap {
-    position:relative;
-    width:100%;
-    aspect-ratio:1/1;
-    max-height:300px;
-    border-radius:14px;
-    overflow:hidden;
-    background:#0a0514;
-    border:1px solid rgba(255,182,217,.3);
-    display:none;
-    margin-bottom:12px;
-  }
-  .cam-wrap.active { display:block; }
-  .cam-wrap video, .cam-wrap canvas {
-    width:100%; height:100%; object-fit:cover; transform:scaleX(-1);
-  }
-  .cam-wrap canvas { display:none; }
-
-  .selfie-preview {
-    position:relative;
-    width:100%;
-    aspect-ratio:1/1;
-    max-height:300px;
-    border-radius:14px;
-    overflow:hidden;
-    border:2px solid rgba(255,182,217,.5);
-    box-shadow:0 0 25px rgba(255,105,180,.4);
-    display:none;
-    margin-bottom:12px;
-    background:#0a0514;
-  }
-  .selfie-preview.active { display:block; }
-  .selfie-preview img {
-    width:100%; height:100%; object-fit:cover;
-  }
-
-  .selfie-buttons {
-    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
-  }
-  .selfie-buttons .btn {
-    margin-top:0;
-    font-size:.88rem;
-    padding:9px 18px;
-  }
-  .btn-capture { background:linear-gradient(135deg, rgba(255,105,180,.7), rgba(236,72,153,.7)); }
-  .btn-save    { background:linear-gradient(135deg, rgba(34,197,94,.6), rgba(56,189,248,.55)); }
-  .btn-send    { background:linear-gradient(135deg, rgba(139,92,246,.7), rgba(56,189,248,.55)); }
-  .btn-cancel  { background:linear-gradient(135deg, rgba(120,120,140,.5), rgba(80,80,100,.5)); }
-
-  .selfie-status {
-    font-size:.8rem; color:#f9a8d4; margin-top:10px; min-height:1em;
-  }
-
-  /* عکس در حال پرواز به آسمان */
-  .selfie-fly {
-    position:fixed;
-    z-index:100;
-    width:120px; height:120px;
-    border-radius:16px;
-    object-fit:cover;
-    border:3px solid #ff69b4;
-    box-shadow:0 0 30px #ff69b4, 0 0 60px #ec4899;
-    pointer-events:none;
-    animation: selfieFly 3.5s cubic-bezier(.3,.1,.6,1) forwards;
-  }
-  @keyframes selfieFly {
-    0%   { transform: translate(-50%,-50%) scale(1); opacity:1; }
-    30%  { transform: translate(-50%,-50%) scale(1.3) rotate(-8deg); opacity:1; }
-    60%  { transform: translate(calc(-50% + 80px), calc(-50% - 120px)) scale(1.1) rotate(10deg); opacity:1; }
-    100% { transform: translate(calc(-50% - 40px), calc(-50% - 500px)) scale(0.4) rotate(25deg); opacity:0; }
-  }
-
-  .sky-selfie {
-    position:fixed;
-    z-index:3;
-    width:50px; height:50px;
-    border-radius:8px;
-    object-fit:cover;
-    border:2px solid #ff69b4;
-    box-shadow:0 0 12px #ff69b4, 0 0 24px #ec4899;
-    pointer-events:auto;
-    cursor:pointer;
-    animation: selfieGlow 3s ease-in-out infinite alternate;
-  }
-  @keyframes selfieGlow {
-    from { opacity:.7; transform:scale(.95); }
-    to   { opacity:1; transform:scale(1.08); }
-  }
-
-  /* ===== ستاره‌ی آرزو ===== */
-  .wish-star-anim {
-    position:fixed;
-    z-index:100;
-    width:80px;
-    height:80px;
-    pointer-events:none;
-    filter:drop-shadow(0 0 20px #b388ff) drop-shadow(0 0 40px #8b5cf6);
-    animation: wishPop 4s cubic-bezier(.3,.1,.6,1) forwards;
-  }
-  @keyframes wishPop {
-    0%   { transform: translate(-50%,-50%) scale(0.3) rotate(0deg); opacity:0; }
-    15%  { transform: translate(-50%,-50%) scale(2) rotate(20deg); opacity:1; }
-    35%  { transform: translate(-50%,-50%) scale(2.4) rotate(90deg); opacity:1; }
-    55%  { transform: translate(calc(-50% + 140px), calc(-50% - 80px)) scale(2.2) rotate(200deg); opacity:1; }
-    75%  { transform: translate(calc(-50% - 120px), calc(-50% - 200px)) scale(1.8) rotate(360deg); opacity:1; }
-    100% { transform: translate(calc(-50% + 40px), calc(-50% - 600px)) scale(0.5) rotate(540deg); opacity:0; }
-  }
-
-  .sky-wish-star {
-    position:fixed;
-    z-index:3;
-    pointer-events:none;
-    width:24px;
-    height:24px;
-    animation: wishGlow 3s ease-in-out infinite alternate;
-    filter:drop-shadow(0 0 8px #b388ff) drop-shadow(0 0 16px #8b5cf6);
-  }
-  @keyframes wishGlow {
-    from { opacity:.6; transform:scale(.9); }
-    to   { opacity:1; transform:scale(1.15); }
-  }
-
-  .particle { position:fixed; z-index:5; pointer-events:none; font-size:1.4rem; animation:rise linear forwards; opacity:0; }
-  @keyframes rise {
-    0%{opacity:0; transform:translateY(20px) scale(.6);}
-    15%{opacity:.9;}
-    100%{opacity:0; transform:translateY(-110vh) scale(1.2) rotate(40deg);}
-  }
-
-  #wish {
-    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
-    background:radial-gradient(circle, rgba(30,0,60,.92), rgba(0,0,0,.97));
-    opacity:0; pointer-events:none; transition:opacity .8s; text-align:center; padding:24px;
-  }
-  #wish.show { opacity:1; pointer-events:auto; }
-  #wish .msg {
-    font-size:clamp(1.2rem, 4.5vw, 2.2rem); font-weight:900; color:#ffe9ff;
-    text-shadow:0 0 25px #b388ff, 0 0 60px #ff6ad5; line-height:1.9;
-  }
-  #wish .small { font-size:.55em; color:#c4b5fd; font-weight:400; margin-top:18px; }
-
-  /* ================================================
-     حیوانات
-     ================================================ */
-  #cheerStage {
-    position:fixed;
-    left:0;
-    right:0;
-    bottom:0;
-    width:100%;
-    z-index:56;
-    display:flex;
-    flex-direction:row;
-    flex-wrap:wrap;
-    justify-content:center;
-    align-items:flex-end;
-    gap:4px;
-    padding:0 4vw 6px;
-    pointer-events:none;
-  }
-  .char {
-    position:relative;
-    width:76px;
-    height:104px;
-    cursor:pointer;
-    pointer-events:auto;
-    flex-shrink:0;
-    animation:hop 1.2s ease-in-out infinite;
-    transform-origin:bottom center;
-    transition:transform .2s;
-  }
-  .char:hover { transform:scale(1.15); }
-  .char:active { transform:scale(.9); }
-  .char:nth-child(2n) { animation-delay:.3s; }
-  .char:nth-child(3n) { animation-delay:.6s; }
-  .char:nth-child(4n) { animation-delay:.9s; }
-  @keyframes hop {
-    0%,100%{transform:translateY(0) rotate(-2deg);}
-    50%{transform:translateY(-9px) rotate(2deg);}
-  }
-  .char svg {
-    width:100%; height:100%; display:block; overflow:visible;
-    filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
-  }
-
-  .clap-arm { transform-box:fill-box; animation:clap .45s ease-in-out infinite alternate; }
-  .clap-arm.left { transform-origin:85% 15%; }
-  .clap-arm.right { transform-origin:15% 15%; animation-delay:.22s; }
-  @keyframes clap { from{transform:rotate(-15deg);} to{transform:rotate(25deg);} }
-
-  .speech {
-    position:absolute; top:-8px; left:50%; transform:translateX(-50%) scale(.6);
-    background:#fff; color:#6b21a8; font-weight:900; font-size:.7rem;
-    padding:5px 9px; border-radius:12px; white-space:nowrap;
-    box-shadow:0 0 15px rgba(255,255,255,.7);
-    opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:2;
-  }
-  .speech.show { opacity:1; transform:translateX(-50%) scale(1); }
-  .speech::after {
-    content:''; position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
-    border:6px solid transparent; border-top-color:#fff; border-bottom:0;
-  }
-
-  @media (max-width:600px) {
-    .saturn-wrap { top:3%; left:3%; width:34vw; height:34vw; }
-    .sun-wrap { top:5%; right:3%; width:22vw; height:22vw; }
-    .jupiter { top:30%; right:2%; width:18vw; height:18vw; }
-    .mars { top:58%; left:2%; width:12vw; height:12vw; }
-    .venus { top:42%; right:6%; width:12vw; height:12vw; }
-    .mercury { top:75%; right:5%; width:9vw; height:9vw; }
-    .neptune { top:68%; right:1%; width:10vw; height:10vw; }
-    .uranus { top:18%; left:1%; width:9vw; height:9vw; }
-    .char { width:60px; height:82px; }
-    .wrap { padding-bottom:220px; }
-    #cheerStage { gap:0; padding:0 1vw 4px; }
-    .cake-area { width:270px; height:180px; }
-    .girl { width:100px; height:135px; }
-    .cake { width:120px; height:108px; }
-  }
+@media(max-width:600px){
+.saturn-wrap{top:3%;left:3%;width:34vw;height:34vw}
+.sun-wrap{top:5%;right:3%;width:22vw;height:22vw}
+.jupiter{top:30%;right:2%;width:18vw;height:18vw}
+.mars{top:58%;left:2%;width:12vw;height:12vw}
+.venus{top:42%;right:6%;width:12vw;height:12vw}
+.mercury{top:75%;right:5%;width:9vw;height:9vw}
+.neptune{top:68%;right:1%;width:10vw;height:10vw}
+.uranus{top:18%;left:1%;width:9vw;height:9vw}
+.char{width:60px;height:82px}
+.wrap{padding-bottom:220px}
+#cheerStage{gap:0;padding:0 1vw 4px}
+.cake-area{width:270px;height:180px}
+.girl{width:100px;height:135px}
+.cake{width:120px;height:108px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <div id="sky"></div>
 <div id="stars"></div>
 
 <div class="planet sun-wrap">
-  <div class="sun-body">
-    <div class="sun-face">
-      <svg viewBox="0 0 100 100">
-        <ellipse cx="35" cy="42" rx="4" ry="5" fill="#5d3a00"/>
-        <ellipse cx="65" cy="42" rx="4" ry="5" fill="#5d3a00"/>
-        <circle cx="36" cy="41" r="1.5" fill="#fff"/>
-        <circle cx="66" cy="41" r="1.5" fill="#fff"/>
-        <circle cx="28" cy="55" r="5" fill="#ff8a80" opacity=".6"/>
-        <circle cx="72" cy="55" r="5" fill="#ff8a80" opacity=".6"/>
-        <path d="M38 60 Q50 74 62 60" stroke="#5d3a00" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-    </div>
-  </div>
-</div>
+<div class="sun-body">
+<div class="sun-face">
+<svg viewBox="0 0 100 100">
+<ellipse cx="35" cy="42" rx="4" ry="5" fill="#5d3a00"/>
+<ellipse cx="65" cy="42" rx="4" ry="5" fill="#5d3a00"/>
+<circle cx="36" cy="41" r="1.5" fill="#fff"/>
+<circle cx="66" cy="41" r="1.5" fill="#fff"/>
+<circle cx="28" cy="55" r="5" fill="#ff8a80" opacity=".6"/>
+<circle cx="72" cy="55" r="5" fill="#ff8a80" opacity=".6"/>
+<path d="M38 60 Q50 74 62 60" stroke="#5d3a00" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+</div></div></div>
 
 <div class="planet saturn-wrap">
-  <div class="saturn-ring back"></div>
-  <div class="saturn-body"></div>
-  <div class="saturn-ring front"></div>
+<div class="saturn-ring back"></div>
+<div class="saturn-body"></div>
+<div class="saturn-ring front"></div>
 </div>
 <div class="planet jupiter"></div>
 <div class="planet mars"></div>
@@ -573,653 +201,625 @@
 <div class="planet uranus"></div>
 
 <div class="wrap">
-  <h1>نجمه</h1>
-  <div class="sub">✨ Happy Birthday, my galaxy star ✨</div>
-  <div class="sub small">امروز روز توست... <span>آرزو می‌کنم هر ستاره‌ای که می‌بینی برات آرزو کنه 🌟</span></div>
+<h1>نجمه</h1>
+<div class="sub">✨ Happy Birthday, my galaxy star ✨</div>
+<div class="sub small">امروز روز توست... <span>آرزو می‌کنم هر ستاره‌ای که می‌بینی برات آرزو کنه 🌟</span></div>
 
-  <div class="spotify-box">
-    <div class="label">🎵 آهنگ تولدت (روی دکمه Play بزن)</div>
-    <iframe src="https://open.spotify.com/embed/track/0p05YXBCZwyAxB1LIxIx1V?utm_source=generator&theme=0"
-      width="100%" height="152" frameBorder="0" allowfullscreen=""
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-  </div>
+<div class="spotify-box">
+<div class="label">🎵 آهنگ تولدت (روی دکمه Play بزن)</div>
+<iframe src="https://open.spotify.com/embed/track/0p05YXBCZwyAxB1LIxIx1V?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
 
-  <div class="cake-area">
-    <div class="cake" id="cake" title="روی کیک کلیک کن تا نجمه فوتش کنه!">
-      <div class="flame" id="flame"></div>
-      <div class="layer top"></div>
-      <div class="layer mid"></div>
-      <div class="layer bottom"></div>
-      <div class="icing"></div>
-    </div>
+<div class="cake-area">
+<div class="cake" id="cake" title="روی کیک کلیک کن تا نجمه فوتش کنه!">
+<div class="flame" id="flame"></div>
+<div class="layer top"></div>
+<div class="layer mid"></div>
+<div class="layer bottom"></div>
+<div class="icing"></div>
+</div>
 
-    <div class="girl" id="girl">
-      <svg viewBox="0 0 140 180">
-        <ellipse cx="70" cy="58" rx="44" ry="42" fill="#0f0f0f"/>
-        <path d="M22 78 Q18 30 45 16 Q70 6 95 16 Q122 30 118 78 Q120 92 112 98 L104 96 Q112 70 108 52 Q100 34 70 32 Q40 34 32 52 Q28 70 36 96 L28 98 Q20 92 22 78 Z" fill="#141414"/>
-        <path d="M42 30 Q55 20 70 20 Q85 20 98 30 Q85 26 70 26 Q55 26 42 30 Z" fill="#3a3a3a" opacity=".6"/>
-        <path d="M28 55 Q30 38 45 36 Q55 34 62 42 L70 46 L78 42 Q85 34 95 36 Q110 38 112 55 Q108 68 100 70 L100 58 Q95 52 85 52 L70 52 L55 52 Q45 52 40 58 L40 70 Q32 68 28 55 Z" fill="#141414"/>
-        <ellipse cx="70" cy="78" rx="36" ry="34" fill="#ffe0c2"/>
-        <ellipse cx="54" cy="76" rx="10" ry="12" fill="#fff"/>
-        <ellipse cx="86" cy="76" rx="10" ry="12" fill="#fff"/>
-        <ellipse cx="55" cy="78" rx="7.5" ry="9" fill="#1a1a1a"/>
-        <ellipse cx="87" cy="78" rx="7.5" ry="9" fill="#1a1a1a"/>
-        <circle cx="57" cy="74" r="3.2" fill="#fff"/>
-        <circle cx="89" cy="74" r="3.2" fill="#fff"/>
-        <circle cx="52" cy="81" r="1.6" fill="#fff"/>
-        <circle cx="84" cy="81" r="1.6" fill="#fff"/>
-        <path d="M44 68 Q50 63 56 66" stroke="#1a1a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M84 66 Q90 63 96 68" stroke="#1a1a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <circle cx="42" cy="92" r="7" fill="#ff8fab" opacity=".7"/>
-        <circle cx="98" cy="92" r="7" fill="#ff8fab" opacity=".7"/>
-        <ellipse cx="70" cy="86" rx="1.8" ry="1.3" fill="#e8a87c"/>
-        <path d="M60 98 Q70 108 80 98" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="70" cy="100" rx="6" ry="3" fill="#c0392b" opacity=".35"/>
-        <path d="M38 112 Q38 108 70 108 Q102 108 102 112 L108 164 Q108 174 98 174 L42 174 Q32 174 32 164 Z" fill="#ffb6d9"/>
-        <path d="M54 112 Q70 122 86 112" stroke="#ff69b4" stroke-width="2.5" fill="none"/>
-        <circle cx="70" cy="130" r="2.5" fill="#ff69b4"/>
-        <circle cx="70" cy="146" r="2.5" fill="#ff69b4"/>
-        <path d="M70 156 Q68 153 66 154 Q64 155 65 158 Q66 160 70 163 Q74 160 75 158 Q76 155 74 154 Q72 153 70 156 Z" fill="#fff"/>
-        <ellipse cx="28" cy="134" rx="8" ry="18" fill="#ffe0c2" transform="rotate(20 28 134)"/>
-        <ellipse cx="112" cy="134" rx="8" ry="18" fill="#ffe0c2" transform="rotate(-20 112 134)"/>
-        <rect x="52" y="172" width="10" height="10" rx="3" fill="#ffe0c2"/>
-        <rect x="78" y="172" width="10" height="10" rx="3" fill="#ffe0c2"/>
-        <ellipse cx="57" cy="182" rx="8" ry="4" fill="#ff1493"/>
-        <ellipse cx="83" cy="182" rx="8" ry="4" fill="#ff1493"/>
-      </svg>
-    </div>
-  </div>
+<div class="girl" id="girl">
+<svg viewBox="0 0 140 180">
+<ellipse cx="70" cy="58" rx="44" ry="42" fill="#0f0f0f"/>
+<path d="M22 78 Q18 30 45 16 Q70 6 95 16 Q122 30 118 78 Q120 92 112 98 L104 96 Q112 70 108 52 Q100 34 70 32 Q40 34 32 52 Q28 70 36 96 L28 98 Q20 92 22 78 Z" fill="#141414"/>
+<path d="M42 30 Q55 20 70 20 Q85 20 98 30 Q85 26 70 26 Q55 26 42 30 Z" fill="#3a3a3a" opacity=".6"/>
+<path d="M28 55 Q30 38 45 36 Q55 34 62 42 L70 46 L78 42 Q85 34 95 36 Q110 38 112 55 Q108 68 100 70 L100 58 Q95 52 85 52 L70 52 L55 52 Q45 52 40 58 L40 70 Q32 68 28 55 Z" fill="#141414"/>
+<ellipse cx="70" cy="78" rx="36" ry="34" fill="#ffe0c2"/>
+<ellipse cx="54" cy="76" rx="10" ry="12" fill="#fff"/>
+<ellipse cx="86" cy="76" rx="10" ry="12" fill="#fff"/>
+<ellipse cx="55" cy="78" rx="7.5" ry="9" fill="#1a1a1a"/>
+<ellipse cx="87" cy="78" rx="7.5" ry="9" fill="#1a1a1a"/>
+<circle cx="57" cy="74" r="3.2" fill="#fff"/>
+<circle cx="89" cy="74" r="3.2" fill="#fff"/>
+<circle cx="52" cy="81" r="1.6" fill="#fff"/>
+<circle cx="84" cy="81" r="1.6" fill="#fff"/>
+<path d="M44 68 Q50 63 56 66" stroke="#1a1a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M84 66 Q90 63 96 68" stroke="#1a1a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle cx="42" cy="92" r="7" fill="#ff8fab" opacity=".7"/>
+<circle cx="98" cy="92" r="7" fill="#ff8fab" opacity=".7"/>
+<ellipse cx="70" cy="86" rx="1.8" ry="1.3" fill="#e8a87c"/>
+<path d="M60 98 Q70 108 80 98" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="70" cy="100" rx="6" ry="3" fill="#c0392b" opacity=".35"/>
+<path d="M38 112 Q38 108 70 108 Q102 108 102 112 L108 164 Q108 174 98 174 L42 174 Q32 174 32 164 Z" fill="#ffb6d9"/>
+<path d="M54 112 Q70 122 86 112" stroke="#ff69b4" stroke-width="2.5" fill="none"/>
+<circle cx="70" cy="130" r="2.5" fill="#ff69b4"/>
+<circle cx="70" cy="146" r="2.5" fill="#ff69b4"/>
+<path d="M70 156 Q68 153 66 154 Q64 155 65 158 Q66 160 70 163 Q74 160 75 158 Q76 155 74 154 Q72 153 70 156 Z" fill="#fff"/>
+<ellipse cx="28" cy="134" rx="8" ry="18" fill="#ffe0c2" transform="rotate(20 28 134)"/>
+<ellipse cx="112" cy="134" rx="8" ry="18" fill="#ffe0c2" transform="rotate(-20 112 134)"/>
+<rect x="52" y="172" width="10" height="10" rx="3" fill="#ffe0c2"/>
+<rect x="78" y="172" width="10" height="10" rx="3" fill="#ffe0c2"/>
+<ellipse cx="57" cy="182" rx="8" ry="4" fill="#ff1493"/>
+<ellipse cx="83" cy="182" rx="8" ry="4" fill="#ff1493"/>
+</svg>
+</div>
+</div>
 
-  <div class="selfie-box">
-    <h2>📸 از لبخندت برام عکس بگیر</h2>
-    <p class="hint">عکست رو بگیر، بفرستش به آسمون، یا ذخیره‌اش کن 💜</p>
+<div class="selfie-box">
+<h2>📸 از لبخندت برام عکس بگیر</h2>
+<p class="hint">عکست رو بگیر، بفرستش به آسمون، یا ذخیره‌اش کن 💜</p>
+<div class="cam-wrap" id="camWrap">
+<video id="camVideo" autoplay playsinline muted></video>
+<canvas id="camCanvas"></canvas>
+</div>
+<div class="selfie-preview" id="selfiePreview">
+<img id="selfieImg" alt="عکس تو">
+</div>
+<div class="selfie-buttons" id="selfieButtonsIdle">
+<button class="btn btn-capture" id="openCamBtn">📷 دوربین رو باز کن</button>
+</div>
+<div class="selfie-buttons" id="selfieButtonsCam" style="display:none;">
+<button class="btn btn-capture" id="takeBtn">📸 عکس بگیر</button>
+<button class="btn btn-cancel" id="closeCamBtn">✖ بستن دوربین</button>
+</div>
+<div class="selfie-buttons" id="selfieButtonsResult" style="display:none;">
+<button class="btn btn-send" id="sendSelfieBtn">🚀 بفرست به آسمون</button>
+<button class="btn btn-save" id="saveSelfieBtn">💾 ذخیره کن</button>
+<button class="btn btn-cancel" id="retakeBtn">🔄 عکس جدید</button>
+</div>
+<div class="selfie-status" id="selfieStatus"></div>
+</div>
 
-    <div class="cam-wrap" id="camWrap">
-      <video id="camVideo" autoplay playsinline muted></video>
-      <canvas id="camCanvas"></canvas>
-    </div>
+<div class="story-box">
+<h2>📖 داستان نجمه و لوپ</h2>
+<button class="btn story-toggle" id="storyToggle">📖 داستان رو بخون</button>
+<div class="story-content" id="storyContent">
+<p>نجمه دختری بود با موهای مشکی قارچی و چشم‌هایی که همیشه برق امید توی‌شون می‌درخشید. اما زندگی همیشه به اون لبخند نمی‌داد. <span class="sad">روزهایی بود که توی تاریکی گم می‌شد؛ روزهایی که حتی صدای خودش رو هم نمی‌شنید. فضاهای تاریکی که هیچ ستاره‌ای توشون نبود، و نجمه با دست‌های خالی اما قلبی پر از آرزو، قدم برمی‌داشت.</span></p>
+<p><span class="sad">و تلخ‌تر از تاریکی، تنهایی بود. نجمه دوست‌های خوبی نداشت. آدم‌هایی دورش بودند، اما هیچ‌کدوم اون‌طور که باید، همراهش نبودن. بعضی وقت‌ها حتی احساس می‌کرد که هیچ‌کس صداش رو نمی‌شنوه. ولی نجمه یه چیز رو خوب می‌دونست:</span> <span class="highlight">تاریکی و تنهایی، آخرش نیست.</span> اون هر روز تلاش کرد. هر روز یه قدم کوچیک برداشت. کتاب خوند، یاد گرفت، رشد کرد، و با توسعه فردی، خودش رو از نو ساخت. گاهی زمین می‌خورد، گاهی گریه می‌کرد، اما هیچ‌وقت دست از تلاش برنداشت.</p>
+<p>سال‌ها گذشت. و بالاخره اون روز رسید. نجمه به <span class="highlight">زحل</span> رسید. اونجا ایستاد، روی حلقه‌های درخشان زحل قدم گذاشت، و برای اولین بار <span class="happy">حس کرد که موفق شده.</span> اشک توی چشم‌هاش جمع شد، اما این بار اشک شوق بود. باد کهکشانی موهاش رو نوازش می‌کرد و نجمه با خودش زمزمه کرد: «رسیدم. بالاخره رسیدم.»</p>
+<p>و همون‌جا بود که با <span class="highlight">لوپ</span> آشنا شد. لوپ موجودی بود با <span class="happy">قلبی به وسعت یک کهکشان.</span> قلبی که مهربانیش پایانی نداشت. لوپ شنیدن رو بلد بود — نه فقط با گوش، بلکه با دل. و همین قلب مهربان بود که نجمه رو برای همیشه به لوپ پیوند داد.</p>
+<p>و از اون روز به بعد، زندگیشون پر از خنده و آرزو شد. <span class="highlight">نجمه این بار بهترین‌ها رو داشت.</span> دوست‌هایی که واقعاً می‌شنیدن، واقعاً می‌فهمیدن، و واقعاً کنارش می‌موندن. لوپ، و همه‌ی اون دل‌های پاکی که نجمه توی مسیرش پیدا کرد، تبدیل شدن به خانواده‌ای که همیشه آرزوش رو داشت. و نجمه فهمید که <span class="happy">بعضی وقت‌ها، زیباترین هدیه‌ها، توی غیرمنتظره‌ترین لحظه‌ها می‌رسن.</span></p>
+<span class="loop">(( نجمه، من لوپ هستم، می‌تونی با من حرف بزنی چون شنیدن کار لوپه. همچنین من توی کیفی که امیر داد دستت زندونی شدم، منو نجات بده.))</span>
+</div>
+</div>
 
-    <div class="selfie-preview" id="selfiePreview">
-      <img id="selfieImg" alt="عکس تو">
-    </div>
+<div class="panel wish-box">
+<h2>🌟 آرزوی نجمه</h2>
+<textarea id="wishInput" maxlength="200" placeholder="آرزوت رو اینجا بنویس... هر آرزو تبدیل به یک ستاره‌ی بنفش می‌شه و می‌ره توی آسمون ✨"></textarea>
+<div class="counter"><span id="wishCount">0</span> / 200</div>
+<button class="btn wish-btn" id="wishBtn" disabled>🌟 آرزوم رو بفرست به آسمون</button>
+<div class="wish-hint" id="wishHint"></div>
+</div>
 
-    <div class="selfie-buttons" id="selfieButtonsIdle">
-      <button class="btn btn-capture" id="openCamBtn">📷 دوربین رو باز کن</button>
-    </div>
+<div class="panel">
+<h2>🔮 فال امروز نجمه</h2>
+<div class="fortune-text" id="fortuneText"><span class="meaning">دکمه‌ی «فال بگیر» رو بزن تا یه فال قشنگ و امیدبخش برات بیاد 💜</span></div>
+<button class="btn" id="fortuneBtn">🔮 فال بگیر</button>
+</div>
 
-    <div class="selfie-buttons" id="selfieButtonsCam" style="display:none;">
-      <button class="btn btn-capture" id="takeBtn">📸 عکس بگیر</button>
-      <button class="btn btn-cancel" id="closeCamBtn">✖ بستن دوربین</button>
-    </div>
-
-    <div class="selfie-buttons" id="selfieButtonsResult" style="display:none;">
-      <button class="btn btn-send" id="sendSelfieBtn">🚀 بفرست به آسمون</button>
-      <button class="btn btn-save" id="saveSelfieBtn">💾 ذخیره کن</button>
-      <button class="btn btn-cancel" id="retakeBtn">🔄 عکس جدید</button>
-    </div>
-
-    <div class="selfie-status" id="selfieStatus"></div>
-  </div>
-
-  <div class="story-box">
-    <h2>📖 داستان نجمه و لوپ</h2>
-    <button class="btn story-toggle" id="storyToggle">📖 داستان رو بخون</button>
-    <div class="story-content" id="storyContent">
-      <p>
-        نجمه دختری بود با موهای مشکی قارچی و چشم‌هایی که همیشه برق امید توی‌شون می‌درخشید. اما زندگی همیشه به اون لبخند نمی‌داد. <span class="sad">روزهایی بود که توی تاریکی گم می‌شد؛ روزهایی که حتی صدای خودش رو هم نمی‌شنید. فضاهای تاریکی که هیچ ستاره‌ای توشون نبود، و نجمه با دست‌های خالی اما قلبی پر از آرزو، قدم برمی‌داشت.</span>
-      </p>
-      <p>
-        <span class="sad">و تلخ‌تر از تاریکی، تنهایی بود. نجمه دوست‌های خوبی نداشت. آدم‌هایی دورش بودند، اما هیچ‌کدوم اون‌طور که باید، همراهش نبودن. بعضی وقت‌ها حتی احساس می‌کرد که هیچ‌کس صداش رو نمی‌شنوه. ولی نجمه یه چیز رو خوب می‌دونست:</span> <span class="highlight">تاریکی و تنهایی، آخرش نیست.</span> اون هر روز تلاش کرد. هر روز یه قدم کوچیک برداشت. کتاب خوند، یاد گرفت، رشد کرد، و با توسعه فردی، خودش رو از نو ساخت. گاهی زمین می‌خورد، گاهی گریه می‌کرد، اما هیچ‌وقت دست از تلاش برنداشت.
-      </p>
-      <p>
-        سال‌ها گذشت. و بالاخره اون روز رسید. نجمه به <span class="highlight">زحل</span> رسید. اونجا ایستاد، روی حلقه‌های درخشان زحل قدم گذاشت، و برای اولین بار <span class="happy">حس کرد که موفق شده.</span> اشک توی چشم‌هاش جمع شد، اما این بار اشک شوق بود. باد کهکشانی موهاش رو نوازش می‌کرد و نجمه با خودش زمزمه کرد: «رسیدم. بالاخره رسیدم.»
-      </p>
-      <p>
-        و همون‌جا بود که با <span class="highlight">لوپ</span> آشنا شد. لوپ موجودی بود با <span class="happy">قلبی به وسعت یک کهکشان.</span> قلبی که مهربانیش پایانی نداشت. لوپ شنیدن رو بلد بود — نه فقط با گوش، بلکه با دل. و همین قلب مهربان بود که نجمه رو برای همیشه به لوپ پیوند داد.
-      </p>
-      <p>
-        و از اون روز به بعد، زندگیشون پر از خنده و آرزو شد. <span class="highlight">نجمه این بار بهترین‌ها رو داشت.</span> دوست‌هایی که واقعاً می‌شنیدن، واقعاً می‌فهمیدن، و واقعاً کنارش می‌موندن. لوپ، و همه‌ی اون دل‌های پاکی که نجمه توی مسیرش پیدا کرد، تبدیل شدن به خانواده‌ای که همیشه آرزوش رو داشت. و نجمه فهمید که <span class="happy">بعضی وقت‌ها، زیباترین هدیه‌ها، توی غیرمنتظره‌ترین لحظه‌ها می‌رسن.</span>
-      </p>
-      <span class="loop">
-        (( نجمه، من لوپ هستم، می‌تونی با من حرف بزنی چون شنیدن کار لوپه. همچنین من توی کیفی که امیر داد دستت زندونی شدم، منو نجات بده.))
-      </span>
-    </div>
-  </div>
-
-  <div class="panel wish-box">
-    <h2>🌟 آرزوی نجمه</h2>
-    <textarea id="wishInput" maxlength="200" placeholder="آرزوت رو اینجا بنویس... هر آرزو تبدیل به یک ستاره‌ی بنفش می‌شه و می‌ره توی آسمون ✨"></textarea>
-    <div class="counter"><span id="wishCount">0</span> / 200</div>
-    <button class="btn wish-btn" id="wishBtn" disabled>🌟 آرزوم رو بفرست به آسمون</button>
-    <div class="wish-hint" id="wishHint"></div>
-  </div>
-
-  <div class="panel">
-    <h2>🔮 فال امروز نجمه</h2>
-    <div class="fortune-text" id="fortuneText">
-      <span class="meaning">دکمه‌ی «فال بگیر» رو بزن تا یه فال قشنگ و امیدبخش برات بیاد 💜</span>
-    </div>
-    <button class="btn" id="fortuneBtn">🔮 فال بگیر</button>
-  </div>
-
-  <button class="btn" id="surpriseBtn">💜 سورپرایز</button>
+<button class="btn" id="surpriseBtn">💜 سورپرایز</button>
 </div>
 
 <div id="cheerStage"></div>
-
 <div id="wish">
-  <div>
-    <div class="msg">🌟 Happy Birthday Najmeh! 🌟<br>Wishing you a year full of light, love and shining stars 💫<br>Keep shining ✨</div>
-    <div class="small">(click to close)</div>
-  </div>
+<div>
+<div class="msg">🌟 Happy Birthday Najmeh! 🌟<br>Wishing you a year full of light, love and shining stars 💫<br>Keep shining ✨</div>
+<div class="small">(click to close)</div>
+</div>
 </div>
 
 <script>
 /* ===== ستاره‌ها ===== */
 (function makeStars(){
-  const box = document.getElementById('stars');
-  for (let i = 0; i < 180; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    const size = Math.random() * 2.4 + 0.6;
-    s.style.width = size + 'px';
-    s.style.height = size + 'px';
-    s.style.left = Math.random() * 100 + '%';
-    s.style.top = Math.random() * 100 + '%';
-    s.style.animationDuration = (Math.random() * 3 + 1.5) + 's';
-    s.style.animationDelay = (Math.random() * 3) + 's';
-    if (Math.random() > 0.8) s.style.background = '#c4b5fd';
-    if (Math.random() > 0.9) s.style.background = '#7dd3fc';
-    box.appendChild(s);
-  }
+const box=document.getElementById('stars');
+for(let i=0;i<180;i++){
+const s=document.createElement('div');
+s.className='star';
+const size=Math.random()*2.4+.6;
+s.style.width=size+'px';
+s.style.height=size+'px';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDuration=(Math.random()*3+1.5)+'s';
+s.style.animationDelay=(Math.random()*3)+'s';
+if(Math.random()>.8)s.style.background='#c4b5fd';
+if(Math.random()>.9)s.style.background='#7dd3fc';
+box.appendChild(s);
+}
 })();
 
 /* ===== شهاب سنگ ===== */
 setInterval(function(){
-  const s = document.createElement('div');
-  s.className = 'shooting-star';
-  s.style.left = Math.random() * 70 + '%';
-  s.style.top = Math.random() * 40 + '%';
-  document.body.appendChild(s);
-  setTimeout(function(){ s.remove(); }, 1800);
-}, 2500);
+const s=document.createElement('div');
+s.className='shooting-star';
+s.style.left=Math.random()*70+'%';
+s.style.top=Math.random()*40+'%';
+document.body.appendChild(s);
+setTimeout(function(){s.remove()},1800);
+},2500);
 
 /* ===== ذرات ===== */
-const EMOJIS = ['💜','✨','🌟','💫','🎂','⭐','💖'];
+const EMOJIS=['💜','✨','🌟','💫','🎂','⭐','💖'];
 setInterval(function(){
-  const p = document.createElement('div');
-  p.className = 'particle';
-  p.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
-  p.style.left = Math.random() * 100 + '%';
-  p.style.bottom = '-40px';
-  p.style.fontSize = (Math.random() * 1.2 + 1) + 'rem';
-  p.style.animationDuration = (Math.random() * 5 + 6) + 's';
-  document.body.appendChild(p);
-  setTimeout(function(){ p.remove(); }, 12000);
-}, 900);
+const p=document.createElement('div');
+p.className='particle';
+p.textContent=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+p.style.left=Math.random()*100+'%';
+p.style.bottom='-40px';
+p.style.fontSize=(Math.random()*1.2+1)+'rem';
+p.style.animationDuration=(Math.random()*5+6)+'s';
+document.body.appendChild(p);
+setTimeout(function(){p.remove()},12000);
+},900);
 
-/* ===== سیستم صوتی: استفاده از فایل‌های واقعی ===== */
-// آدرس فایل صوتی که می‌گوید "Happy Birthday Najmeh"
-const voiceUrl = "https://actions.google.com/sounds/v1/human_voices/happy_birthday_to_you.ogg";
+/* ===== سیستم صوتی اصلاح‌شده حیوانات ===== */
+let currentAnimalVoice=null;
 
-// آدرس‌های صدای حیوانات (از سایت Pixabay - رایگان و معتبر)
-const animalSounds = {
-  'rooster': 'https://cdn.pixabay.com/audio/2022/03/15/audio_2b1f1f5d3c.mp3', // صدای خروس
-  'hen': 'https://cdn.pixabay.com/audio/2021/12/15/audio_9b3c8e1c33.mp3', // صدای مرغ
-  'goat': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // بز
-  'sheep': 'https://cdn.pixabay.com/audio/2021/12/15/audio_9b3c8e1c33.mp3', // گوسفند
-  'bear': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // خرس
-  'cat': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // گربه
-  'cow': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3', // گاو
-  'duck': 'https://cdn.pixabay.com/audio/2022/03/10/audio_2b1f1f5d3c.mp3' // اردک
-};
+function playSound(animal){
+if(!('speechSynthesis' in window)){
+alert('مرورگر شما از قابلیت گفتار پشتیبانی نمی‌کند.');
+return;
+}
 
-// تابع پخش صدا
-function playSound(animalId) {
-  // اول صدای حیوان رو پخش می‌کنیم
-  if (animalSounds[animalId]) {
-    const animalAudio = new Audio(animalSounds[animalId]);
-    animalAudio.play().catch(e => console.log("Animal sound error:", e));
-  }
+// متوقف کردن صدای قبلی
+window.speechSynthesis.cancel();
 
-  // بعد از یک وقفه کوتاه، صدای "هپی برسدی نجمه" رو پخش می‌کنیم
-  setTimeout(() => {
-    const voiceAudio = new Audio(voiceUrl);
-    voiceAudio.play().catch(e => console.log("Voice sound error:", e));
-  }, 500); // 500 میلی‌ثانیه صبر می‌کنیم تا صدای حیوان تموم بشه
+// ساخت جمله مخصوص حیوان انتخاب‌شده
+const utterance=new SpeechSynthesisUtterance(animal.text);
+utterance.lang='en-US';
+utterance.pitch=animal.pitch;
+utterance.rate=animal.rate;
+utterance.volume=1;
+
+// انتخاب صدای انگلیسی در صورت وجود
+const voices=window.speechSynthesis.getVoices();
+const englishVoice=voices.find(function(voice){
+return voice.lang && voice.lang.toLowerCase().startsWith('en');
+});
+
+if(englishVoice){
+utterance.voice=englishVoice;
+}
+
+currentAnimalVoice=utterance;
+window.speechSynthesis.speak(utterance);
 }
 
 /* ===== حیوانات ===== */
-const ANIMALS = [
-  { id:'rooster', text:'Najmeh joon, happy birthday!', pitch:1.4, rate:0.85,
-    svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="205" rx="55" ry="45" fill="#c0392b"/><ellipse cx="100" cy="215" rx="38" ry="30" fill="#e74c3c"/><path d="M150 180 Q185 150 175 115 Q162 148 138 165 Z" fill="#1e8449"/><path d="M148 175 Q178 158 170 128 Q158 154 138 165 Z" fill="#27ae60"/><g class="clap-arm left"><ellipse cx="55" cy="175" rx="15" ry="26" fill="#a93226"/></g><g class="clap-arm right"><ellipse cx="145" cy="175" rx="15" ry="26" fill="#a93226"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="105" r="42" fill="#c0392b"/><path d="M82 68 Q86 44 94 64 Q100 36 108 64 Q116 46 120 70 Z" fill="#f1c40f"/><ellipse cx="86" cy="128" rx="9" ry="13" fill="#e74c3c"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><path d="M92 112 L108 112 L100 128 Z" fill="#f39c12"/></svg>` },
-  { id:'hen', text:'Najmeh, happy birthday!', pitch:1.5, rate:1.0,
-    svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="56" ry="48" fill="#fff8e7"/><ellipse cx="100" cy="210" rx="38" ry="32" fill="#fff"/><path d="M150 180 Q182 150 170 118 Q160 148 138 165 Z" fill="#f2c94c"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="16" ry="28" fill="#f7f0dc"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="16" ry="28" fill="#f7f0dc"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="105" r="44" fill="#fff8e7"/><path d="M84 66 Q88 44 96 62 Q100 38 108 62 Q116 44 120 68 Z" fill="#e74c3c"/><ellipse cx="86" cy="130" rx="9" ry="13" fill="#e74c3c"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><path d="M92 112 L108 112 L100 128 Z" fill="#f39c12"/></svg>` },
-  { id:'goat', text:'Baa baa, happy birthday Najmeh!', pitch:0.6, rate:0.85,
-    svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="52" ry="46" fill="#ecf0f1"/><ellipse cx="100" cy="212" rx="34" ry="28" fill="#fff"/><path d="M55 230 Q55 245 70 245 M145 230 Q145 245 130 245" stroke="#bdc3c7" stroke-width="8" fill="none" stroke-linecap="round"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="15" ry="26" fill="#d5dbdb"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="15" ry="26" fill="#d5dbdb"/></g><circle cx="100" cy="105" r="42" fill="#f8f9f9"/><path d="M72 78 Q60 40 78 70 M128 78 Q140 40 122 70" stroke="#95a5a6" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="125" rx="26" ry="20" fill="#ecf0f1"/><circle cx="86" cy="100" r="6" fill="#2c2c2c"/><circle cx="114" cy="100" r="6" fill="#2c2c2c"/><path d="M96 122 Q100 130 104 122" stroke="#7f8c8d" stroke-width="3" fill="none"/><path d="M90 135 Q100 140 110 135" stroke="#7f8c8d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>` },
-  { id:'sheep', text:'Baa baa, congratulations Najmeh!', pitch:0.7, rate:0.9,
-    svg:`<svg viewBox="0 0 200 260"><g fill="#f8f9f9"><circle cx="70" cy="180" r="26"/><circle cx="100" cy="170" r="28"/><circle cx="130" cy="180" r="26"/><circle cx="85" cy="210" r="28"/><circle cx="115" cy="210" r="28"/><circle cx="100" cy="230" r="24"/></g><g class="clap-arm left"><ellipse cx="52" cy="185" rx="14" ry="24" fill="#ecf0f1"/></g><g class="clap-arm right"><ellipse cx="148" cy="185" rx="14" ry="24" fill="#ecf0f1"/></g><circle cx="100" cy="110" r="36" fill="#2c3e50"/><circle cx="90" cy="106" r="6" fill="#fff"/><circle cx="110" cy="106" r="6" fill="#fff"/><circle cx="90" cy="106" r="3" fill="#000"/><circle cx="110" cy="106" r="3" fill="#000"/><ellipse cx="100" cy="122" rx="8" ry="5" fill="#fff"/></svg>` },
-  { id:'bear', text:'Najmeh, congratulations to you!', pitch:0.4, rate:0.8,
-    svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="58" ry="50" fill="#8b5a2b"/><ellipse cx="100" cy="215" rx="38" ry="32" fill="#d2a679"/><g class="clap-arm left"><ellipse cx="48" cy="175" rx="18" ry="28" fill="#8b5a2b"/></g><g class="clap-arm right"><ellipse cx="152" cy="175" rx="18" ry="28" fill="#8b5a2b"/></g><circle cx="100" cy="115" r="52" fill="#8b5a2b"/><circle cx="70" cy="72" r="20" fill="#8b5a2b"/><circle cx="130" cy="72" r="20" fill="#8b5a2b"/><ellipse cx="100" cy="130" rx="30" ry="24" fill="#d2a679"/><circle cx="86" cy="108" r="7" fill="#2c2c2c"/><circle cx="114" cy="108" r="7" fill="#2c2c2c"/><circle cx="88" cy="106" r="2.5" fill="#fff"/><circle cx="116" cy="106" r="2.5" fill="#fff"/><ellipse cx="100" cy="128" rx="9" ry="6" fill="#3b2410"/><path d="M92 140 Q100 148 108 140" stroke="#3b2410" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="76" cy="125" r="7" fill="#f49ac2" opacity=".5"/><circle cx="124" cy="125" r="7" fill="#f49ac2" opacity=".5"/></svg>` },
-  { id:'cat', text:'Meow meow, happy birthday Najmeh!', pitch:1.6, rate:1.0,
-    svg:`<svg viewBox="0 0 200 260"><path d="M60 210 Q20 190 25 150 Q28 130 45 135" stroke="#8b5a2b" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="205" rx="58" ry="42" fill="#c08a4a"/><ellipse cx="100" cy="215" rx="36" ry="26" fill="#f3dcc0"/><g class="clap-arm left"><ellipse cx="58" cy="180" rx="13" ry="22" fill="#c08a4a"/><circle cx="52" cy="160" r="10" fill="#f3dcc0"/></g><g class="clap-arm right"><ellipse cx="142" cy="180" rx="13" ry="22" fill="#c08a4a"/><circle cx="148" cy="160" r="10" fill="#f3dcc0"/></g><circle cx="100" cy="120" r="52" fill="#c08a4a"/><path d="M58 92 L48 52 L84 78 Z" fill="#c08a4a"/><path d="M58 88 L52 62 L77 80 Z" fill="#f0b0b0"/><path d="M142 92 L152 52 L116 78 Z" fill="#c08a4a"/><path d="M142 88 L148 62 L123 80 Z" fill="#f0b0b0"/><ellipse cx="100" cy="132" rx="34" ry="26" fill="#f3dcc0"/><path d="M78 118 Q86 108 94 118" stroke="#3b2410" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M106 118 Q114 108 122 118" stroke="#3b2410" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="76" cy="134" r="8" fill="#f49ac2" opacity=".6"/><circle cx="124" cy="134" r="8" fill="#f49ac2" opacity=".6"/><path d="M96 132 L104 132 L100 138 Z" fill="#e06b8b"/><path d="M100 138 Q94 145 88 141 M100 138 Q106 145 112 141" stroke="#3b2410" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 130 L52 126 M70 136 L52 138 M130 130 L148 126 M130 136 L148 138" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/></svg>` },
-  { id:'cow', text:'Mooo, happy birthday Najmeh!', pitch:0.5, rate:0.85,
-    svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="58" ry="48" fill="#fff"/><ellipse cx="80" cy="190" rx="18" ry="14" fill="#2c3e50" opacity=".7"/><ellipse cx="125" cy="215" rx="16" ry="12" fill="#2c3e50" opacity=".7"/><g class="clap-arm left"><ellipse cx="50" cy="178" rx="16" ry="26" fill="#ecf0f1"/></g><g class="clap-arm right"><ellipse cx="150" cy="178" rx="16" ry="26" fill="#ecf0f1"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="100" cy="110" r="46" fill="#fff"/><ellipse cx="100" cy="130" rx="30" ry="22" fill="#f9c4c4"/><circle cx="84" cy="100" r="7" fill="#2c2c2c"/><circle cx="116" cy="100" r="7" fill="#2c2c2c"/><ellipse cx="90" cy="128" rx="4" ry="5" fill="#7f8c8d"/><ellipse cx="110" cy="128" rx="4" ry="5" fill="#7f8c8d"/><path d="M60 78 Q50 50 70 60 M140 78 Q150 50 130 60" stroke="#f1c40f" stroke-width="8" fill="none" stroke-linecap="round"/></svg>` },
-  { id:'duck', text:'Quack quack, happy birthday Najmeh!', pitch:1.7, rate:1.05,
-    svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="55" ry="46" fill="#f7dc6f"/><ellipse cx="100" cy="212" rx="34" ry="28" fill="#f9e79f"/><path d="M150 180 Q182 152 172 120 Q160 150 138 165 Z" fill="#f1c40f"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="15" ry="26" fill="#f7dc6f"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="15" ry="26" fill="#f7dc6f"/></g><circle cx="100" cy="105" r="44" fill="#f7dc6f"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><ellipse cx="100" cy="120" rx="22" ry="10" fill="#f39c12"/><path d="M80 120 Q100 130 120 120" stroke="#d68910" stroke-width="2" fill="none"/></svg>` }
+const ANIMALS=[
+{id:'rooster',text:'Najmeh joon, happy birthday!',pitch:1.4,rate:.85,
+svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="205" rx="55" ry="45" fill="#c0392b"/><ellipse cx="100" cy="215" rx="38" ry="30" fill="#e74c3c"/><path d="M150 180 Q185 150 175 115 Q162 148 138 165 Z" fill="#1e8449"/><path d="M148 175 Q178 158 170 128 Q158 154 138 165 Z" fill="#27ae60"/><g class="clap-arm left"><ellipse cx="55" cy="175" rx="15" ry="26" fill="#a93226"/></g><g class="clap-arm right"><ellipse cx="145" cy="175" rx="15" ry="26" fill="#a93226"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="105" r="42" fill="#c0392b"/><path d="M82 68 Q86 44 94 64 Q100 36 108 64 Q116 46 120 70 Z" fill="#f1c40f"/><ellipse cx="86" cy="128" rx="9" ry="13" fill="#e74c3c"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><path d="M92 112 L108 112 L100 128 Z" fill="#f39c12"/></svg>`},
+
+{id:'hen',text:'Najmeh, happy birthday!',pitch:1.5,rate:1,
+svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="56" ry="48" fill="#fff8e7"/><ellipse cx="100" cy="210" rx="38" ry="32" fill="#fff"/><path d="M150 180 Q182 150 170 118 Q160 148 138 165 Z" fill="#f2c94c"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="16" ry="28" fill="#f7f0dc"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="16" ry="28" fill="#f7f0dc"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#e8a33d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="105" r="44" fill="#fff8e7"/><path d="M84 66 Q88 44 96 62 Q100 38 108 62 Q116 44 120 68 Z" fill="#e74c3c"/><ellipse cx="86" cy="130" rx="9" ry="13" fill="#e74c3c"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><path d="M92 112 L108 112 L100 128 Z" fill="#f39c12"/></svg>`},
+
+{id:'goat',text:'Baa baa, happy birthday Najmeh!',pitch:.6,rate:.85,
+svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="52" ry="46" fill="#ecf0f1"/><ellipse cx="100" cy="212" rx="34" ry="28" fill="#fff"/><path d="M55 230 Q55 245 70 245 M145 230 Q145 245 130 245" stroke="#bdc3c7" stroke-width="8" fill="none" stroke-linecap="round"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="15" ry="26" fill="#d5dbdb"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="15" ry="26" fill="#d5dbdb"/></g><circle cx="100" cy="105" r="42" fill="#f8f9f9"/><path d="M72 78 Q60 40 78 70 M128 78 Q140 40 122 70" stroke="#95a5a6" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="125" rx="26" ry="20" fill="#ecf0f1"/><circle cx="86" cy="100" r="6" fill="#2c2c2c"/><circle cx="114" cy="100" r="6" fill="#2c2c2c"/><path d="M96 122 Q100 130 104 122" stroke="#7f8c8d" stroke-width="3" fill="none"/><path d="M90 135 Q100 140 110 135" stroke="#7f8c8d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`},
+
+{id:'sheep',text:'Baa baa, congratulations Najmeh!',pitch:.7,rate:.9,
+svg:`<svg viewBox="0 0 200 260"><g fill="#f8f9f9"><circle cx="70" cy="180" r="26"/><circle cx="100" cy="170" r="28"/><circle cx="130" cy="180" r="26"/><circle cx="85" cy="210" r="28"/><circle cx="115" cy="210" r="28"/><circle cx="100" cy="230" r="24"/></g><g class="clap-arm left"><ellipse cx="52" cy="185" rx="14" ry="24" fill="#ecf0f1"/></g><g class="clap-arm right"><ellipse cx="148" cy="185" rx="14" ry="24" fill="#ecf0f1"/></g><circle cx="100" cy="110" r="36" fill="#2c3e50"/><circle cx="90" cy="106" r="6" fill="#fff"/><circle cx="110" cy="106" r="6" fill="#fff"/><circle cx="90" cy="106" r="3" fill="#000"/><circle cx="110" cy="106" r="3" fill="#000"/><ellipse cx="100" cy="122" rx="8" ry="5" fill="#fff"/></svg>`},
+
+{id:'bear',text:'Najmeh, congratulations to you!',pitch:.4,rate:.8,
+svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="58" ry="50" fill="#8b5a2b"/><ellipse cx="100" cy="215" rx="38" ry="32" fill="#d2a679"/><g class="clap-arm left"><ellipse cx="48" cy="175" rx="18" ry="28" fill="#8b5a2b"/></g><g class="clap-arm right"><ellipse cx="152" cy="175" rx="18" ry="28" fill="#8b5a2b"/></g><circle cx="100" cy="115" r="52" fill="#8b5a2b"/><circle cx="70" cy="72" r="20" fill="#8b5a2b"/><circle cx="130" cy="72" r="20" fill="#8b5a2b"/><ellipse cx="100" cy="130" rx="30" ry="24" fill="#d2a679"/><circle cx="86" cy="108" r="7" fill="#2c2c2c"/><circle cx="114" cy="108" r="7" fill="#2c2c2c"/><circle cx="88" cy="106" r="2.5" fill="#fff"/><circle cx="116" cy="106" r="2.5" fill="#fff"/><ellipse cx="100" cy="128" rx="9" ry="6" fill="#3b2410"/><path d="M92 140 Q100 148 108 140" stroke="#3b2410" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="76" cy="125" r="7" fill="#f49ac2" opacity=".5"/><circle cx="124" cy="125" r="7" fill="#f49ac2" opacity=".5"/></svg>`},
+
+{id:'cat',text:'Meow meow, happy birthday Najmeh!',pitch:1.6,rate:1,
+svg:`<svg viewBox="0 0 200 260"><path d="M60 210 Q20 190 25 150 Q28 130 45 135" stroke="#8b5a2b" stroke-width="14" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="205" rx="58" ry="42" fill="#c08a4a"/><ellipse cx="100" cy="215" rx="36" ry="26" fill="#f3dcc0"/><g class="clap-arm left"><ellipse cx="58" cy="180" rx="13" ry="22" fill="#c08a4a"/><circle cx="52" cy="160" r="10" fill="#f3dcc0"/></g><g class="clap-arm right"><ellipse cx="142" cy="180" rx="13" ry="22" fill="#c08a4a"/><circle cx="148" cy="160" r="10" fill="#f3dcc0"/></g><circle cx="100" cy="120" r="52" fill="#c08a4a"/><path d="M58 92 L48 52 L84 78 Z" fill="#c08a4a"/><path d="M58 88 L52 62 L77 80 Z" fill="#f0b0b0"/><path d="M142 92 L152 52 L116 78 Z" fill="#c08a4a"/><path d="M142 88 L148 62 L123 80 Z" fill="#f0b0b0"/><ellipse cx="100" cy="132" rx="34" ry="26" fill="#f3dcc0"/><path d="M78 118 Q86 108 94 118" stroke="#3b2410" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M106 118 Q114 108 122 118" stroke="#3b2410" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="76" cy="134" r="8" fill="#f49ac2" opacity=".6"/><circle cx="124" cy="134" r="8" fill="#f49ac2" opacity=".6"/><path d="M96 132 L104 132 L100 138 Z" fill="#e06b8b"/><path d="M100 138 Q94 145 88 141 M100 138 Q106 145 112 141" stroke="#3b2410" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 130 L52 126 M70 136 L52 138 M130 130 L148 126 M130 136 L148 138" stroke="#3b2410" stroke-width="2" stroke-linecap="round"/></svg>`},
+
+{id:'cow',text:'Mooo, happy birthday Najmeh!',pitch:.5,rate:.85,
+svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="58" ry="48" fill="#fff"/><ellipse cx="80" cy="190" rx="18" ry="14" fill="#2c3e50" opacity=".7"/><ellipse cx="125" cy="215" rx="16" ry="12" fill="#2c3e50" opacity=".7"/><g class="clap-arm left"><ellipse cx="50" cy="178" rx="16" ry="26" fill="#ecf0f1"/></g><g class="clap-arm right"><ellipse cx="150" cy="178" rx="16" ry="26" fill="#ecf0f1"/></g><path d="M82 244 L82 232 M82 244 L72 250 M82 244 L92 250" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M118 244 L118 232 M118 244 L108 250 M118 244 L128 250" stroke="#2c3e50" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="100" cy="110" r="46" fill="#fff"/><ellipse cx="100" cy="130" rx="30" ry="22" fill="#f9c4c4"/><circle cx="84" cy="100" r="7" fill="#2c2c2c"/><circle cx="116" cy="100" r="7" fill="#2c2c2c"/><ellipse cx="90" cy="128" rx="4" ry="5" fill="#7f8c8d"/><ellipse cx="110" cy="128" rx="4" ry="5" fill="#7f8c8d"/><path d="M60 78 Q50 50 70 60 M140 78 Q150 50 130 60" stroke="#f1c40f" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`},
+
+{id:'duck',text:'Quack quack, happy birthday Najmeh!',pitch:1.7,rate:1.05,
+svg:`<svg viewBox="0 0 200 260"><ellipse cx="100" cy="200" rx="55" ry="46" fill="#f7dc6f"/><ellipse cx="100" cy="212" rx="34" ry="28" fill="#f9e79f"/><path d="M150 180 Q182 152 172 120 Q160 150 138 165 Z" fill="#f1c40f"/><g class="clap-arm left"><ellipse cx="52" cy="175" rx="15" ry="26" fill="#f7dc6f"/></g><g class="clap-arm right"><ellipse cx="148" cy="175" rx="15" ry="26" fill="#f7dc6f"/></g><circle cx="100" cy="105" r="44" fill="#f7dc6f"/><circle cx="88" cy="98" r="7" fill="#2c2c2c"/><circle cx="112" cy="98" r="7" fill="#2c2c2c"/><circle cx="90" cy="96" r="2.5" fill="#fff"/><circle cx="114" cy="96" r="2.5" fill="#fff"/><ellipse cx="100" cy="120" rx="22" ry="10" fill="#f39c12"/><path d="M80 120 Q100 130 120 120" stroke="#d68910" stroke-width="2" fill="none"/></svg>`}
 ];
 
 (function buildAnimals(){
-  const stage = document.getElementById('cheerStage');
-  if (!stage) return;
-  ANIMALS.forEach(function(a){
-    const el = document.createElement('div');
-    el.className = 'char';
-    el.innerHTML = '<div class="speech">' + a.text + '</div>' + a.svg;
-    el.addEventListener('click', function(e){
-      e.stopPropagation();
-      
-      // *** تغییر اصلی اینجاست ***
-      // به جای استفاده از سیستم گفتاری مرورگر، از فایل صوتی واقعی استفاده می‌کنیم
-      playSound(a.id);
-      
-      const bubble = el.querySelector('.speech');
-      bubble.classList.add('show');
-      setTimeout(function(){ bubble.classList.remove('show'); }, 2200);
-    });
-    stage.appendChild(el);
-  });
+const stage=document.getElementById('cheerStage');
+if(!stage)return;
+
+ANIMALS.forEach(function(a){
+const el=document.createElement('div');
+el.className='char';
+el.innerHTML='<div class="speech">'+a.text+'</div>'+a.svg;
+
+el.addEventListener('click',function(e){
+e.stopPropagation();
+
+// پخش جمله اختصاصی همین حیوان
+playSound(a);
+
+const bubble=el.querySelector('.speech');
+document.querySelectorAll('.speech.show').forEach(function(item){
+item.classList.remove('show');
+});
+bubble.classList.add('show');
+setTimeout(function(){bubble.classList.remove('show')},3500);
+});
+
+stage.appendChild(el);
+});
 })();
 
 /* ===== فوت شمع ===== */
 (function initCake(){
-  const flame = document.getElementById('flame');
-  const cake = document.getElementById('cake');
-  const wish = document.getElementById('wish');
-  const girl = document.getElementById('girl');
-  let blown = false;
+const flame=document.getElementById('flame');
+const cake=document.getElementById('cake');
+const wish=document.getElementById('wish');
+const girl=document.getElementById('girl');
+let blown=false;
 
-  cake.addEventListener('click', function(){
-    if (blown) return;
-    blown = true;
+cake.addEventListener('click',function(){
+if(blown)return;
+blown=true;
+girl.classList.add('blow');
 
-    girl.classList.add('blow');
+setTimeout(function(){
+flame.classList.add('out');
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(AC){
+const ctx=new AC();
+const o=ctx.createOscillator();
+const g=ctx.createGain();
+o.type='sine';
+o.frequency.setValueAtTime(400,ctx.currentTime);
+o.frequency.exponentialRampToValueAtTime(80,ctx.currentTime+.4);
+g.gain.setValueAtTime(.2,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.4);
+o.connect(g);g.connect(ctx.destination);
+o.start();o.stop(ctx.currentTime+.45);
+}
+}catch(e){}
+girl.classList.remove('blow');
+},450);
 
-    setTimeout(function(){
-      flame.classList.add('out');
-      try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          const ctx = new AC();
-          const o = ctx.createOscillator(); const g = ctx.createGain();
-          o.type = 'sine'; o.frequency.setValueAtTime(400, ctx.currentTime);
-          o.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + .4);
-          g.gain.setValueAtTime(.2, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .4);
-          o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .45);
-        }
-      } catch(e){}
-      girl.classList.remove('blow');
-    }, 450);
+setTimeout(function(){wish.classList.add('show')},1500);
+});
 
-    setTimeout(function(){ wish.classList.add('show'); }, 1500);
-  });
-
-  wish.addEventListener('click', function(){ wish.classList.remove('show'); });
+wish.addEventListener('click',function(){wish.classList.remove('show')});
 })();
 
-/* ================================================
-   بخش عکس گرفتن
-   ================================================ */
+/* ===== دوربین سلفی ===== */
 (function initSelfie(){
-  const openBtn   = document.getElementById('openCamBtn');
-  const takeBtn   = document.getElementById('takeBtn');
-  const closeBtn  = document.getElementById('closeCamBtn');
-  const sendBtn   = document.getElementById('sendSelfieBtn');
-  const saveBtn   = document.getElementById('saveSelfieBtn');
-  const retakeBtn = document.getElementById('retakeBtn');
-  const camWrap   = document.getElementById('camWrap');
-  const preview   = document.getElementById('selfiePreview');
-  const video     = document.getElementById('camVideo');
-  const canvas    = document.getElementById('camCanvas');
-  const img       = document.getElementById('selfieImg');
-  const status    = document.getElementById('selfieStatus');
-  const btnsIdle  = document.getElementById('selfieButtonsIdle');
-  const btnsCam   = document.getElementById('selfieButtonsCam');
-  const btnsRes   = document.getElementById('selfieButtonsResult');
+const openBtn=document.getElementById('openCamBtn');
+const takeBtn=document.getElementById('takeBtn');
+const closeBtn=document.getElementById('closeCamBtn');
+const sendBtn=document.getElementById('sendSelfieBtn');
+const saveBtn=document.getElementById('saveSelfieBtn');
+const retakeBtn=document.getElementById('retakeBtn');
+const camWrap=document.getElementById('camWrap');
+const preview=document.getElementById('selfiePreview');
+const video=document.getElementById('camVideo');
+const canvas=document.getElementById('camCanvas');
+const img=document.getElementById('selfieImg');
+const status=document.getElementById('selfieStatus');
+const btnsIdle=document.getElementById('selfieButtonsIdle');
+const btnsCam=document.getElementById('selfieButtonsCam');
+const btnsRes=document.getElementById('selfieButtonsResult');
 
-  let stream = null;
-  let capturedDataURL = null;
+let stream=null;
+let capturedDataURL=null;
 
-  function stopStream(){
-    if (stream) {
-      stream.getTracks().forEach(function(t){ t.stop(); });
-      stream = null;
-    }
-  }
+function stopStream(){
+if(stream){
+stream.getTracks().forEach(function(t){t.stop()});
+stream=null;
+}
+}
 
-  function checkSecureContext(){
-    const isSecure = window.isSecureContext
-      || location.protocol === 'https:'
-      || location.hostname === 'localhost'
-      || location.hostname === '127.0.0.1';
-    return isSecure;
-  }
+function checkSecureContext(){
+return window.isSecureContext||location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+}
 
-  openBtn.addEventListener('click', async function(){
-    if (!checkSecureContext()) {
-      status.innerHTML = '❌ <b>دوربین فقط در محیط امن (HTTPS) کار می‌کند.</b><br>فایل رو روی Netlify یا GitHub Pages آپلود کن، یا از localhost استفاده کن.';
-      return;
-    }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      status.innerHTML = '❌ مرورگرت از دوربین پشتیبانی نمی‌کند. Chrome رو امتحان کن.';
-      return;
-    }
-    status.textContent = 'در حال باز کردن دوربین...';
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 720 } },
-        audio: false
-      });
-      video.srcObject = stream;
-      camWrap.classList.add('active');
-      preview.classList.remove('active');
-      btnsIdle.style.display = 'none';
-      btnsCam.style.display = 'flex';
-      btnsRes.style.display = 'none';
-      status.textContent = '😊 لبخند بزن و دکمه‌ی عکس بگیر رو بزن';
-    } catch(err){
-      const msgs = {
-        'NotAllowedError': 'اجازه دسترسی به دوربین داده نشد. در تنظیمات مرورگر اجازه بده.',
-        'NotFoundError': 'دوربینی پیدا نشد. مطمئن شو دوربین داری.',
-        'NotReadableError': 'دوربین در حال استفاده است توسط برنامه دیگر.',
-        'OverconstrainedError': 'دوربین با تنظیمات سازگار نیست.'
-      };
-      status.textContent = '❌ ' + (msgs[err.name] || ('خطا: ' + err.name + ' - ' + err.message));
-    }
-  });
+openBtn.addEventListener('click',async function(){
+if(!checkSecureContext()){
+status.innerHTML='❌ <b>دوربین فقط در محیط امن (HTTPS) کار می‌کند.</b><br>فایل رو روی Netlify یا GitHub Pages آپلود کن، یا از localhost استفاده کن.';
+return;
+}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+status.textContent='❌ مرورگرت از دوربین پشتیبانی نمی‌کند. Chrome رو امتحان کن.';
+return;
+}
+status.textContent='در حال باز کردن دوربین...';
 
-  takeBtn.addEventListener('click', function(){
-    if (!stream) return;
-    const size = Math.min(video.videoWidth, video.videoHeight) || 720;
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext('2d');
-    ctx.translate(size, 0);
-    ctx.scale(-1, 1);
-    const sx = (video.videoWidth - size) / 2;
-    const sy = (video.videoHeight - size) / 2;
-    ctx.drawImage(video, sx, sy, size, size, 0, 0, size, size);
+try{
+stream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},
+audio:false
+});
+video.srcObject=stream;
+camWrap.classList.add('active');
+preview.classList.remove('active');
+btnsIdle.style.display='none';
+btnsCam.style.display='flex';
+btnsRes.style.display='none';
+status.textContent='😊 لبخند بزن و دکمه‌ی عکس بگیر رو بزن';
+}catch(err){
+const msgs={
+'NotAllowedError':'اجازه دسترسی به دوربین داده نشد. در تنظیمات مرورگر اجازه بده.',
+'NotFoundError':'دوربینی پیدا نشد. مطمئن شو دوربین داری.',
+'NotReadableError':'دوربین در حال استفاده است توسط برنامه دیگر.',
+'OverconstrainedError':'دوربین با تنظیمات سازگار نیست.'
+};
+status.textContent='❌ '+(msgs[err.name]||('خطا: '+err.name+' - '+err.message));
+}
+});
 
-    capturedDataURL = canvas.toDataURL('image/png');
+takeBtn.addEventListener('click',function(){
+if(!stream)return;
+const size=Math.min(video.videoWidth,video.videoHeight)||720;
+canvas.width=size;
+canvas.height=size;
+const ctx=canvas.getContext('2d');
+ctx.translate(size,0);
+ctx.scale(-1,1);
+const sx=(video.videoWidth-size)/2;
+const sy=(video.videoHeight-size)/2;
+ctx.drawImage(video,sx,sy,size,size,0,0,size,size);
+capturedDataURL=canvas.toDataURL('image/png');
+img.src=capturedDataURL;
+preview.classList.add('active');
+camWrap.classList.remove('active');
+stopStream();
+btnsIdle.style.display='none';
+btnsCam.style.display='none';
+btnsRes.style.display='flex';
+status.textContent='📸 عکس آماده‌ست! حالا بفرستش به آسمون یا ذخیره کن.';
+});
 
-    img.src = capturedDataURL;
-    preview.classList.add('active');
-    camWrap.classList.remove('active');
-    stopStream();
+closeBtn.addEventListener('click',function(){
+stopStream();
+camWrap.classList.remove('active');
+btnsIdle.style.display='flex';
+btnsCam.style.display='none';
+status.textContent='';
+});
 
-    btnsIdle.style.display = 'none';
-    btnsCam.style.display = 'none';
-    btnsRes.style.display = 'flex';
-    status.textContent = '📸 عکس آماده‌ست! حالا بفرستش به آسمون یا ذخیره کن.';
-  });
+retakeBtn.addEventListener('click',function(){
+preview.classList.remove('active');
+capturedDataURL=null;
+openBtn.click();
+});
 
-  closeBtn.addEventListener('click', function(){
-    stopStream();
-    camWrap.classList.remove('active');
-    btnsIdle.style.display = 'flex';
-    btnsCam.style.display = 'none';
-    status.textContent = '';
-  });
+saveBtn.addEventListener('click',function(){
+if(!capturedDataURL)return;
+const a=document.createElement('a');
+a.href=capturedDataURL;
+a.download='najmeh-smile-'+Date.now()+'.png';
+document.body.appendChild(a);
+a.click();
+a.remove();
+status.textContent='💾 عکس ذخیره شد!';
+});
 
-  retakeBtn.addEventListener('click', function(){
-    preview.classList.remove('active');
-    capturedDataURL = null;
-    openBtn.click();
-  });
+sendBtn.addEventListener('click',function(){
+if(!capturedDataURL)return;
 
-  saveBtn.addEventListener('click', function(){
-    if (!capturedDataURL) return;
-    const a = document.createElement('a');
-    a.href = capturedDataURL;
-    a.download = 'najmeh-smile-' + Date.now() + '.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    status.textContent = '💾 عکس ذخیره شد!';
-  });
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(AC){
+const ctx=new AC();
+const now=ctx.currentTime;
+const bufferSize=ctx.sampleRate*1.2;
+const buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+const data=buffer.getChannelData(0);
+for(let i=0;i<bufferSize;i++)data[i]=Math.random()*2-1;
+const noise=ctx.createBufferSource();
+noise.buffer=buffer;
+const filter=ctx.createBiquadFilter();
+filter.type='bandpass';
+filter.frequency.setValueAtTime(400,now);
+filter.frequency.exponentialRampToValueAtTime(1800,now+.6);
+filter.frequency.exponentialRampToValueAtTime(600,now+1.2);
+filter.Q.value=2;
+const gain=ctx.createGain();
+gain.gain.setValueAtTime(0,now);
+gain.gain.linearRampToValueAtTime(.3,now+.15);
+gain.gain.exponentialRampToValueAtTime(.001,now+1.2);
+noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+noise.start(now);noise.stop(now+1.3);
+}
+}catch(e){}
 
-  sendBtn.addEventListener('click', function(){
-    if (!capturedDataURL) return;
+const flyImg=document.createElement('img');
+flyImg.className='selfie-fly';
+flyImg.src=capturedDataURL;
+flyImg.style.left='50%';
+flyImg.style.top='50%';
+document.body.appendChild(flyImg);
 
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        const ctx = new AC();
-        const now = ctx.currentTime;
-        const bufferSize = ctx.sampleRate * 1.2;
-        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-        const noise = ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(400, now);
-        filter.frequency.exponentialRampToValueAtTime(1800, now + 0.6);
-        filter.frequency.exponentialRampToValueAtTime(600, now + 1.2);
-        filter.Q.value = 2;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0, now);
-        gain.gain.linearRampToValueAtTime(0.3, now + 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-        noise.start(now); noise.stop(now + 1.3);
-      }
-    } catch(e){}
+setTimeout(function(){
+flyImg.remove();
+const skyImg=document.createElement('img');
+skyImg.className='sky-selfie';
+skyImg.src=capturedDataURL;
+skyImg.style.left=(20+Math.random()*(window.innerWidth-100))+'px';
+skyImg.style.top=(40+Math.random()*(window.innerHeight*.35))+'px';
+document.body.appendChild(skyImg);
+},3500);
 
-    const flyImg = document.createElement('img');
-    flyImg.className = 'selfie-fly';
-    flyImg.src = capturedDataURL;
-    flyImg.style.left = '50%';
-    flyImg.style.top  = '50%';
-    document.body.appendChild(flyImg);
+status.textContent='🚀 عکست رفت به آسمون! ✨';
 
-    setTimeout(function(){
-      flyImg.remove();
-
-      const skyImg = document.createElement('img');
-      skyImg.className = 'sky-selfie';
-      skyImg.src = capturedDataURL;
-      skyImg.style.left = (20 + Math.random() * (window.innerWidth - 100)) + 'px';
-      skyImg.style.top  = (40 + Math.random() * (window.innerHeight * 0.35)) + 'px';
-      document.body.appendChild(skyImg);
-    }, 3500);
-
-    status.textContent = '🚀 عکست رفت به آسمون! ✨';
-
-    setTimeout(function(){
-      preview.classList.remove('active');
-      btnsRes.style.display = 'none';
-      btnsIdle.style.display = 'flex';
-      capturedDataURL = null;
-    }, 800);
-  });
+setTimeout(function(){
+preview.classList.remove('active');
+btnsRes.style.display='none';
+btnsIdle.style.display='flex';
+capturedDataURL=null;
+},800);
+});
 })();
 
 /* ===== آرزوها ===== */
 (function initWishStars(){
-  const input   = document.getElementById('wishInput');
-  const counter = document.getElementById('wishCount');
-  const btn     = document.getElementById('wishBtn');
-  const hint    = document.getElementById('wishHint');
+const input=document.getElementById('wishInput');
+const counter=document.getElementById('wishCount');
+const btn=document.getElementById('wishBtn');
+const hint=document.getElementById('wishHint');
 
-  input.addEventListener('input', function(){
-    const len = input.value.length;
-    counter.textContent = len;
-    btn.disabled = len < 3;
-  });
+input.addEventListener('input',function(){
+const len=input.value.length;
+counter.textContent=len;
+btn.disabled=len<3;
+});
 
-  const starSVG = `
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="wishGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#f3e8ff"/>
-          <stop offset="40%" stop-color="#c4b5fd"/>
-          <stop offset="80%" stop-color="#8b5cf6"/>
-          <stop offset="100%" stop-color="#6b21a8"/>
-        </radialGradient>
-      </defs>
-      <path d="M12 2 L14.6 9.2 L22 9.5 L16.2 14.2 L18.2 21.5 L12 17.3 L5.8 21.5 L7.8 14.2 L2 9.5 L9.4 9.2 Z"
-            fill="url(#wishGrad)" stroke="#d8b4fe" stroke-width="0.6"/>
-    </svg>`;
+const starSVG=`
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="wishGrad" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#f3e8ff"/>
+<stop offset="40%" stop-color="#c4b5fd"/>
+<stop offset="80%" stop-color="#8b5cf6"/>
+<stop offset="100%" stop-color="#6b21a8"/>
+</radialGradient>
+</defs>
+<path d="M12 2 L14.6 9.2 L22 9.5 L16.2 14.2 L18.2 21.5 L12 17.3 L5.8 21.5 L7.8 14.2 L2 9.5 L9.4 9.2 Z" fill="url(#wishGrad)" stroke="#d8b4fe" stroke-width="0.6"/>
+</svg>`;
 
-  function playWhoosh(){
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      const ctx = new AC();
-      const now = ctx.currentTime;
-      const bufferSize = ctx.sampleRate * 1.2;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(400, now);
-      filter.frequency.exponentialRampToValueAtTime(1800, now + 0.6);
-      filter.frequency.exponentialRampToValueAtTime(600, now + 1.2);
-      filter.Q.value = 2;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(0.35, now + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-      noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-      noise.start(now); noise.stop(now + 1.3);
-      const osc = ctx.createOscillator();
-      const oscGain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(120, now);
-      osc.frequency.exponentialRampToValueAtTime(60, now + 1.2);
-      oscGain.gain.setValueAtTime(0.08, now);
-      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-      osc.connect(oscGain); oscGain.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 1.3);
-    } catch(e){}
-  }
+function playWhoosh(){
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+const ctx=new AC();
+const now=ctx.currentTime;
+const bufferSize=ctx.sampleRate*1.2;
+const buffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+const data=buffer.getChannelData(0);
+for(let i=0;i<bufferSize;i++)data[i]=Math.random()*2-1;
+const noise=ctx.createBufferSource();
+noise.buffer=buffer;
+const filter=ctx.createBiquadFilter();
+filter.type='bandpass';
+filter.frequency.setValueAtTime(400,now);
+filter.frequency.exponentialRampToValueAtTime(1800,now+.6);
+filter.frequency.exponentialRampToValueAtTime(600,now+1.2);
+filter.Q.value=2;
+const gain=ctx.createGain();
+gain.gain.setValueAtTime(0,now);
+gain.gain.linearRampToValueAtTime(.35,now+.15);
+gain.gain.exponentialRampToValueAtTime(.001,now+1.2);
+noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+noise.start(now);noise.stop(now+1.3);
+const osc=ctx.createOscillator();
+const oscGain=ctx.createGain();
+osc.type='sine';
+osc.frequency.setValueAtTime(120,now);
+osc.frequency.exponentialRampToValueAtTime(60,now+1.2);
+oscGain.gain.setValueAtTime(.08,now);
+oscGain.gain.exponentialRampToValueAtTime(.001,now+1.2);
+osc.connect(oscGain);oscGain.connect(ctx.destination);
+osc.start(now);osc.stop(now+1.3);
+}catch(e){}
+}
 
-  btn.addEventListener('click', function(){
-    const text = input.value.trim();
-    if (text.length < 3) return;
+btn.addEventListener('click',function(){
+const text=input.value.trim();
+if(text.length<3)return;
+playWhoosh();
+const cx=window.innerWidth/2;
+const cy=window.innerHeight/2;
+const star=document.createElement('div');
+star.className='wish-star-anim';
+star.innerHTML=starSVG;
+star.style.left=cx+'px';
+star.style.top=cy+'px';
+document.body.appendChild(star);
 
-    playWhoosh();
+setTimeout(function(){
+star.remove();
+const finalX=20+Math.random()*(window.innerWidth-60);
+const finalY=30+Math.random()*(window.innerHeight*.4);
+const skyStar=document.createElement('div');
+skyStar.className='sky-wish-star';
+skyStar.innerHTML=starSVG;
+skyStar.style.left=finalX+'px';
+skyStar.style.top=finalY+'px';
+skyStar.title=text;
+skyStar.style.pointerEvents='auto';
+skyStar.style.cursor='pointer';
+skyStar.addEventListener('click',function(){hint.textContent='✨ آرزوی تو: '+text});
+document.body.appendChild(skyStar);
+},4000);
 
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
+hint.textContent='✨ آرزوت به آسمون پرواز کرد...';
+input.value='';
+counter.textContent='0';
+btn.disabled=true;
+});
 
-    const star = document.createElement('div');
-    star.className = 'wish-star-anim';
-    star.innerHTML = starSVG;
-    star.style.left = cx + 'px';
-    star.style.top  = cy + 'px';
-    document.body.appendChild(star);
-
-    setTimeout(function(){
-      star.remove();
-      const finalX = 20 + Math.random() * (window.innerWidth - 60);
-      const finalY = 30 + Math.random() * (window.innerHeight * 0.4);
-      const skyStar = document.createElement('div');
-      skyStar.className = 'sky-wish-star';
-      skyStar.innerHTML = starSVG;
-      skyStar.style.left = finalX + 'px';
-      skyStar.style.top  = finalY + 'px';
-      skyStar.title = text;
-      skyStar.style.pointerEvents = 'auto';
-      skyStar.style.cursor = 'pointer';
-      skyStar.addEventListener('click', function(){
-        hint.textContent = '✨ آرزوی تو: ' + text;
-      });
-      document.body.appendChild(skyStar);
-    }, 4000);
-
-    hint.textContent = '✨ آرزوت به آسمون پرواز کرد...';
-    input.value = '';
-    counter.textContent = '0';
-    btn.disabled = true;
-  });
-
-  input.addEventListener('keydown', function(e){
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !btn.disabled) {
-      btn.click();
-    }
-  });
+input.addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!btn.disabled)btn.click();
+});
 })();
 
 /* ===== فال ===== */
 (function initFortune(){
-  const fortunes = [
-    { poem:'دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند', meaning:'خبر خوشی در راه است؛ غم‌ها به پایان می‌رسند و آرامش و شادی جای آن‌ها را می‌گیرد.' },
-    { poem:'مژده ای دل که مسیحا نفسی می‌آید\nکه ز انفاس خوشش بوی کسی می‌آید', meaning:'یک اتفاق شیرین و یک خبر دلگرم‌کننده در راه است. دل به امید داشته باش.' },
-    { poem:'صبح امید که بود مونس و یار منی\nشکر که در دل شب‌های سیه یار منی', meaning:'امیدت را از دست نده. صبح روشن نزدیک است و همراهی دلگرم‌کننده در زندگی‌ات پیدا می‌شود.' },
-    { poem:'رسید مژده که ایام غم نخواهد ماند\nچنین نماند و این‌گونه هم نخواهد ماند', meaning:'این روزهای سخت هم می‌گذرد. آینده‌ای روشن و آسمانی صاف در انتظار توست.' },
-    { poem:'هر آن که جانب اهل خدا نگه دارد\nخدا در همه حالش رعایت بکند', meaning:'دلت پاک است و آرزوهایت درست. حمایت و برکت در راه است؛ با خیال راحت قدم بردار.' },
-    { poem:'گل بخندد، در میخانه گشایند به روی\nمژده‌ای دل، که بهار است و شکوفایی روی', meaning:'فصل شکوفایی و شادی توست. خبر خوش و نور در راه است؛ زندگی لبخندش را به تو نشان می‌دهد.' },
-    { poem:'اگر چه در نظرم راه دور می‌آید\nامید هست که پایان به منزل است نزدیک', meaning:'هدف نزدیک است. با صبر و امید پیش برو؛ دیر یا زود به آرزویت می‌رسی.' },
-    { poem:'خوش‌تر از روزی نباشد که دل شادی کند\nیا که یار غمگسار از پی دلداری کند', meaning:'روزهای خوبی در راه است. شادی و دلگرمی می‌آید و غم جای‌اش را به خنده می‌دهد.' },
-    { poem:'بیا که قصر امل سخت سست بنیاد است\nبیار باده که بنیاد عمر بر باد است', meaning:'قدر لحظه‌های شاد را بدان. امروز فرصت خوبی برای شروع یک اتفاق قشنگ و تازه است.' },
-    { poem:'درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد', meaning:'دوستی‌های تازه و باارزش در راه است. دل‌های مهربان دور تو جمع می‌شوند.' },
-    { poem:'ساقی به نور باده برافروز جام ما\nمطرب بگو که کار جهان شد به کام ما', meaning:'کارها بر وفق مراد پیش می‌رود. شادی و خوشی در انتظار توست؛ لبخند بزن.' },
-    { poem:'صلاح کار کجا و من خراب کجا\nببین تفاوت ره از کجاست تا به کجا', meaning:'راه درست پیدا می‌شود. با دلی روشن و نیتی پاک، به آنچه می‌خواهی نزدیک‌تر می‌شوی.' }
-  ];
+const fortunes=[
+{poem:'دوش وقت سحر از غصه نجاتم دادند\nواندر آن ظلمت شب آب حیاتم دادند',meaning:'خبر خوشی در راه است؛ غم‌ها به پایان می‌رسند و آرامش و شادی جای آن‌ها را می‌گیرد.'},
+{poem:'مژده ای دل که مسیحا نفسی می‌آید\nکه ز انفاس خوشش بوی کسی می‌آید',meaning:'یک اتفاق شیرین و یک خبر دلگرم‌کننده در راه است. دل به امید داشته باش.'},
+{poem:'صبح امید که بود مونس و یار منی\nشکر که در دل شب‌های سیه یار منی',meaning:'امیدت را از دست نده. صبح روشن نزدیک است و همراهی دلگرم‌کننده در زندگی‌ات پیدا می‌شود.'},
+{poem:'رسید مژده که ایام غم نخواهد ماند\nچنین نماند و این‌گونه هم نخواهد ماند',meaning:'این روزهای سخت هم می‌گذرد. آینده‌ای روشن و آسمانی صاف در انتظار توست.'},
+{poem:'هر آن که جانب اهل خدا نگه دارد\nخدا در همه حالش رعایت بکند',meaning:'دلت پاک است و آرزوهایت درست. حمایت و برکت در راه است؛ با خیال راحت قدم بردار.'},
+{poem:'گل بخندد، در میخانه گشایند به روی\nمژده‌ای دل، که بهار است و شکوفایی روی',meaning:'فصل شکوفایی و شادی توست. خبر خوش و نور در راه است؛ زندگی لبخندش را به تو نشان می‌دهد.'},
+{poem:'اگر چه در نظرم راه دور می‌آید\nامید هست که پایان به منزل است نزدیک',meaning:'هدف نزدیک است. با صبر و امید پیش برو؛ دیر یا زود به آرزویت می‌رسی.'},
+{poem:'خوش‌تر از روزی نباشد که دل شادی کند\nیا که یار غمگسار از پی دلداری کند',meaning:'روزهای خوبی در راه است. شادی و دلگرمی می‌آید و غم جای‌اش را به خنده می‌دهد.'},
+{poem:'بیا که قصر امل سخت سست بنیاد است\nبیار باده که بنیاد عمر بر باد است',meaning:'قدر لحظه‌های شاد را بدان. امروز فرصت خوبی برای شروع یک اتفاق قشنگ و تازه است.'},
+{poem:'درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد',meaning:'دوستی‌های تازه و باارزش در راه است. دل‌های مهربان دور تو جمع می‌شوند.'},
+{poem:'ساقی به نور باده برافروز جام ما\nمطرب بگو که کار جهان شد به کام ما',meaning:'کارها بر وفق مراد پیش می‌رود. شادی و خوشی در انتظار توست؛ لبخند بزن.'},
+{poem:'صلاح کار کجا و من خراب کجا\nببین تفاوت ره از کجاست تا به کجا',meaning:'راه درست پیدا می‌شود. با دلی روشن و نیتی پاک، به آنچه می‌خواهی نزدیک‌تر می‌شوی.'}
+];
 
-  let last = -1;
-  const box = document.getElementById('fortuneText');
-  document.getElementById('fortuneBtn').addEventListener('click', function(){
-    let idx;
-    do { idx = Math.floor(Math.random() * fortunes.length); }
-    while (idx === last && fortunes.length > 1);
-    last = idx;
-    const f = fortunes[idx];
+let last=-1;
+const box=document.getElementById('fortuneText');
 
-    box.style.opacity = '0';
-    setTimeout(function(){
-      box.innerHTML = '<span class="poem">' + f.poem.replace(/\n/g, '<br>') + '</span><span class="meaning">' + f.meaning + '</span>';
-      box.style.opacity = '1';
-    }, 200);
-  });
+document.getElementById('fortuneBtn').addEventListener('click',function(){
+let idx;
+do{idx=Math.floor(Math.random()*fortunes.length)}while(idx===last&&fortunes.length>1);
+last=idx;
+const f=fortunes[idx];
+box.style.opacity='0';
+setTimeout(function(){
+box.innerHTML='<span class="poem">'+f.poem.replace(/\n/g,'<br>')+'</span><span class="meaning">'+f.meaning+'</span>';
+box.style.opacity='1';
+},200);
+});
 })();
 
 /* ===== داستان ===== */
-document.getElementById('storyToggle').addEventListener('click', function(){
-  const content = document.getElementById('storyContent');
-  const btn = this;
-  content.classList.toggle('open');
-  if (content.classList.contains('open')) {
-    btn.textContent = '📖 بستن داستان';
-  } else {
-    btn.textContent = '📖 داستان رو بخون';
-  }
+document.getElementById('storyToggle').addEventListener('click',function(){
+const content=document.getElementById('storyContent');
+const btn=this;
+content.classList.toggle('open');
+btn.textContent=content.classList.contains('open')?'📖 بستن داستان':'📖 داستان رو بخون';
 });
 
 /* ===== سورپرایز ===== */
-document.getElementById('surpriseBtn').addEventListener('click', function(){
-  for (let i = 0; i < 35; i++) {
-    setTimeout(function(){
-      const p = document.createElement('div');
-      p.className = 'particle';
-      p.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
-      p.style.left = Math.random() * 100 + '%';
-      p.style.bottom = '-40px';
-      p.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
-      p.style.animationDuration = (Math.random() * 3 + 3) + 's';
-      document.body.appendChild(p);
-      setTimeout(function(){ p.remove(); }, 6500);
-    }, i * 60);
-  }
-  document.getElementById('wish').classList.add('show');
+document.getElementById('surpriseBtn').addEventListener('click',function(){
+for(let i=0;i<35;i++){
+setTimeout(function(){
+const p=document.createElement('div');
+p.className='particle';
+p.textContent=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+p.style.left=Math.random()*100+'%';
+p.style.bottom='-40px';
+p.style.fontSize=(Math.random()*2+1.2)+'rem';
+p.style.animationDuration=(Math.random()*3+3)+'s';
+document.body.appendChild(p);
+setTimeout(function(){p.remove()},6500);
+},i*60);
+}
+document.getElementById('wish').classList.add('show');
 });
 </script>
 </body>
- </html> 
+</html>
+ 
